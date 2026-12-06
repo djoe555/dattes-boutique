@@ -27,6 +27,34 @@ p{margin:0}button,input,select,textarea{font:inherit;font-size:16px}
 .lk{background:none;border:0;color:var(--gold);cursor:pointer;padding:10px 0;min-height:44px;font-weight:600;font-size:15px;letter-spacing:.03em}
 .muted{color:var(--muted)}.small{font-size:14px}.rule{width:48px;height:1px;background:var(--gold);margin:28px auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 3D, cadeau, multi-adresses, lot */
+.v3d{position:relative;aspect-ratio:4/5;background:radial-gradient(circle at 50% 40%,#30261b 0%,#0d0c0a 72%);overflow:hidden;color:#f2ece1}
+.v3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
+.v3d .hint{transition:opacity .4s;position:absolute;top:16px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.18em;color:#a69c8d;pointer-events:none;z-index:1}
+.v3d .ui{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:10px;z-index:1}
+.pill{background:rgba(13,12,10,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #c8a96b;color:#f2ece1;min-height:44px;padding:0 20px;font-size:13px;letter-spacing:.06em;cursor:pointer}
+.v3d .fb,.v3d .ld{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.v3d .ld{display:flex;font-size:12px;letter-spacing:.16em;color:#a69c8d}
+.v3d.nogl .fb{display:flex}.v3d.nogl .ui,.v3d.nogl .hint,.v3d.ready .ld,.v3d.nogl .ld{display:none}
+@media(max-width:780px){.v3d{aspect-ratio:1/1}}
+.pc .pic{position:relative}.b3d{position:absolute;top:12px;right:12px;font-size:10.5px;letter-spacing:.14em;color:#c8a96b;border:1px solid rgba(200,169,107,.5);padding:3px 8px;line-height:1.4}
+.split .bar{display:flex;height:12px;margin:18px 0 8px}.split .bar i{display:block}
+.split ul{list-style:none;padding:0;margin:0}.split li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.split li i{width:12px;height:12px;display:block}.split li .muted{font-size:13px}
+.cz{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:start}@media(max-width:900px){.cz{grid-template-columns:1fr}}
+.swatch{display:flex;gap:10px;flex-wrap:wrap}.swatch label{position:relative;display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:0 16px;min-height:48px;cursor:pointer;font-size:14px;color:var(--ink);font-weight:500;letter-spacing:0}
+.swatch input{position:absolute;opacity:0;pointer-events:none}.swatch label:has(input:checked){border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.swatch label:has(input:focus-visible){outline:1.5px solid var(--gold);outline-offset:3px}
+.swatch i{width:16px;height:16px;border-radius:50%;display:block}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}.tiles div{background:var(--card);padding:18px 10px;text-align:center}
+.tiles b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500;color:var(--gold);line-height:1.1;white-space:nowrap}.tiles span{display:block;font-size:12.5px;line-height:1.4;margin-top:6px;color:var(--muted)}
+.tw{overflow-x:auto;margin-top:18px}.mtab{width:100%;border-collapse:collapse;font-size:14px}.mtab td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}.mtab .ok{color:var(--ok)}.mtab .ko{color:var(--err)}
+.giftt{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--gold);padding:20px;margin-bottom:34px;background:var(--card)}.giftt input{width:22px;height:22px;flex:none;margin-top:4px;accent-color:var(--gold)}.giftt label{cursor:pointer}.giftt b{display:block;font-weight:600}.giftt span{color:var(--muted);font-size:14.5px}
+.glink{font-family:ui-monospace,Menlo,monospace;font-size:14px;padding:14px;border:1px dashed var(--gold);margin:16px 0 18px;word-break:break-all}
+.msg{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:27px;line-height:1.3;border-left:1px solid var(--gold);padding-left:20px;margin:6px 0 32px}
+.mr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px;align-items:center;max-width:980px;margin:0 auto}@media(max-width:780px){.mr{grid-template-columns:1fr;text-align:center}}
+.mr h2{font-size:clamp(34px,4.6vw,52px)}.mr p{color:var(--muted);margin-top:18px}
+.lmap{background:#0d0c0a;margin-bottom:40px}.lmap svg{display:block;width:100%;height:auto}
+.btn.file{position:relative;overflow:hidden}.btn.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -157,6 +185,7 @@ form .chk{flex-direction:row;align-items:flex-start;gap:12px}form .chk input{wid
 <section id="v-pay" hidden></section>
 <section id="v-order" hidden></section>
 <section id="v-lot" hidden></section>
+<section id="v-gift" hidden></section>
 
 <style>
 .prohero{background:var(--night);color:var(--ivory);text-align:center;padding:clamp(72px,10vw,130px) 0 clamp(40px,6vw,64px)}
@@ -214,16 +243,173 @@ footer .legal{text-align:center;margin-top:56px;font-size:12px;color:#7d7467}
   <p class="legal">CGV · Mentions légales · Confidentialité — © 2026 TAZDAYT</p>
 </div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* Coffret TAZDAYT en 3D : un seul contexte WebGL réutilisé d'une vue à l'autre. */
+window.T3D=(()=>{
+ const VAR={
+  jumbo:{r:.175,len:.64,col:"#3a1809",rough:.5,coat:.35,wr:.075},
+  large:{r:.158,len:.56,col:"#43200c",rough:.5,coat:.3,wr:.08},
+  bouf:{r:.118,len:.42,col:"#76461f",rough:.7,coat:.1,wr:.1}};
+ const LAY={jumbo:[["jumbo",5],["jumbo",5],["jumbo",5]],large:[["large",6],["large",6],["large",6]],bouf:[["bouf",8],["bouf",8],["bouf",8],["bouf",8]],mix:[["large",6],["large",6],["bouf",8]]};
+ const BANDS={or:{c:"#c8a96b",m:1,r:.28},argent:{c:"#d3d6db",m:1,r:.22},bordeaux:{c:"#6e1a26",m:.15,r:.45}};
+ const W=3.2,D=2.2,H=.46,T=.06,SERIF='"Cormorant Garamond",Georgia,serif';
+ let R=null,env=null,scene=null,cam=null,ctl=null,st=null,raf=0,failed=false;
+ const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+ const rng=s=>{s=Math.abs(Math.floor(s))%2147483647||1;return()=>(s=s*16807%2147483647)/2147483647};
+ function supported(){
+  if(failed||!window.THREE||!THREE.OrbitControls)return false;
+  try{const c=document.createElement("canvas");return!!(c.getContext("webgl2")||c.getContext("webgl"))}catch(e){return false}}
+ function init(){
+  R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+  R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+  // Environnement « studio » peint à la main : deux boîtes à lumière chaudes pour les reflets de l'or.
+  const c=document.createElement("canvas");c.width=512;c.height=256;const g=c.getContext("2d");
+  const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,"#4a3c2c");gr.addColorStop(.48,"#1c1711");gr.addColorStop(1,"#080706");
+  g.fillStyle=gr;g.fillRect(0,0,512,256);
+  g.fillStyle="#fff4de";g.fillRect(70,46,110,46);g.fillStyle="#ffe2b8";g.fillRect(330,36,130,34);
+  g.fillStyle="#9a8264";g.fillRect(0,142,512,14);
+  const t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;t.encoding=THREE.sRGBEncoding;
+  const pm=new THREE.PMREMGenerator(R);env=pm.fromEquirectangular(t).texture;t.dispose();pm.dispose();
+ }
+ function spaced(g,txt,x,y,sp){
+  const ch=[...txt],ws=ch.map(k=>g.measureText(k).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(ch.length-1);
+  let cx=x-tot/2;g.textAlign="left";ch.forEach((k,i)=>{g.fillText(k,cx,y);cx+=ws[i]+sp})}
+ function fit(g,txt,weight,size,max){let s=size;do{g.font=`${weight} ${s}px ${SERIF}`;s-=4}while(g.measureText(txt).width>max&&s>34)}
+ function tex(c){const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());return t}
+ function lidTex(cfg){
+  const c=document.createElement("canvas");c.width=1024;c.height=704;const g=c.getContext("2d"),gold=BANDS[cfg.band||"or"].c;
+  g.fillStyle="#131110";g.fillRect(0,0,1024,704);
+  const rg=g.createRadialGradient(512,320,40,512,352,640);rg.addColorStop(0,"rgba(255,236,200,.07)");rg.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=rg;g.fillRect(0,0,1024,704);
+  g.strokeStyle=gold;g.lineWidth=4;g.strokeRect(44,44,936,616);g.lineWidth=1.5;g.strokeRect(62,62,900,580);
+  g.textBaseline="middle";
+  if(cfg.company){
+   g.fillStyle=gold;g.font=`600 34px ${SERIF}`;spaced(g,"TAZDAYT",512,150,14);
+   g.fillStyle="#f2ece1";fit(g,cfg.company,500,132,800);g.textAlign="center";g.fillText(cfg.company,512,345);
+   g.fillStyle=gold;g.fillRect(472,452,80,2);g.font="600 24px Manrope,sans-serif";spaced(g,(cfg.sub||"COFFRET ÉCRIN").toUpperCase(),512,530,7);
+  }else{
+   g.fillStyle="#f2ece1";g.font=`600 118px ${SERIF}`;spaced(g,"TAZDAYT",512,300,30);
+   g.fillStyle=gold;g.fillRect(472,402,80,2);g.font="600 26px Manrope,sans-serif";spaced(g,(cfg.sub||"").toUpperCase(),512,478,8);
+   g.fillStyle="#a69c8d";g.font="500 22px Manrope,sans-serif";spaced(g,"TAFILALET · MAROC",512,556,8);
+  }
+  return tex(c)}
+ function cardTex(cfg){
+  const c=document.createElement("canvas");c.width=1024;c.height=660;const g=c.getContext("2d");
+  g.fillStyle="#f4eee3";g.fillRect(0,0,1024,660);g.strokeStyle=BANDS[cfg.band||"or"].c;g.lineWidth=3;g.strokeRect(30,30,964,600);
+  g.textBaseline="middle";g.fillStyle="#987843";g.font="600 24px Manrope,sans-serif";spaced(g,"TAZDAYT",512,92,10);
+  g.fillStyle="#1b1712";g.font=`italic 500 50px ${SERIF}`;g.textAlign="center";
+  const words=String(cfg.card||"").split(/\s+/).filter(Boolean),lines=[];let l="";
+  for(const w of words){const t=l?l+" "+w:w;if(g.measureText(t).width>820&&l){lines.push(l);l=w}else l=t}
+  if(l)lines.push(l);const ls=lines.slice(0,5),y0=330-(ls.length-1)*33;
+  ls.forEach((t,i)=>g.fillText(t,512,y0+i*66));
+  if(cfg.from){g.font="500 28px Manrope,sans-serif";g.fillStyle="#7d7467";g.fillText("— "+cfg.from,512,572)}
+  return tex(c)}
+ function dateGeo(v,seed){
+  const r=rng(seed*7919+13),a=r()*6.28,b=r()*6.28,c=r()*6.28,bend=(r()-.5)*.14,fat=.03+r()*.08;
+  const geo=new THREE.SphereGeometry(1,48,32),p=geo.attributes.position;
+  for(let i=0;i<p.count;i++){
+   const x=p.getX(i),y=p.getY(i),z=p.getZ(i),phi=Math.atan2(z,x),f=Math.sqrt(Math.max(0,1-y*y));
+   // Rides longitudinales + plis irréguliers, nuls aux extrémités.
+   const n=v.wr*f*(Math.sin(phi*7+a+y*2.2)*.6+Math.sin(phi*13+b-y*3.1)*.35+Math.sin(y*10+c+phi*2)*.3);
+   const k=(1+n)*(1+fat*y)*(1-.1*y*y);
+   p.setXYZ(i,x*v.r*k+bend*y*y,y*v.len/2,z*v.r*k)}
+  geo.computeVertexNormals();return geo}
+ function cupGeo(v){
+  const rad=v.r*1.2,g=new THREE.CylinderGeometry(rad,rad*.8,v.r*.95,72,1,true),p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),k=1+.06*Math.cos(Math.atan2(z,x)*28);p.setX(i,x*k);p.setZ(i,z*k)}
+  g.computeVertexNormals();return g}
+ function setBand(m,b){const B=BANDS[b]||BANDS.or;m.color.copy(lin(B.c));m.metalness=B.m;m.roughness=B.r;m.needsUpdate=true}
+ function dispose(s){s.traverse(o=>{if(o.geometry)o.geometry.dispose();const ms=o.material?[].concat(o.material):[];ms.forEach(m=>{if(m.map)m.map.dispose();m.dispose()})})}
+ function build(cfg){
+  scene=new THREE.Scene();scene.environment=env;
+  scene.add(new THREE.HemisphereLight(lin(0xfff1dc),lin(0x140d06),.35));
+  const key=new THREE.DirectionalLight(0xffe6c4,2.6);key.position.set(4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+  Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});key.shadow.bias=-.0006;key.shadow.radius=4;scene.add(key);
+  const rim=new THREE.DirectionalLight(0xcfd8ff,.7);rim.position.set(-5,4,-6);scene.add(rim);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.5}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+  const black=new THREE.MeshPhysicalMaterial({color:lin(0x0e0d0c),roughness:.42,metalness:.05,clearcoat:.35,clearcoatRoughness:.5});
+  const band=new THREE.MeshStandardMaterial();setBand(band,cfg.band);
+  const liner=new THREE.MeshStandardMaterial({color:lin(0x2a2016),roughness:.55,metalness:.35});
+  const cupM=new THREE.MeshStandardMaterial({color:lin(0x5a4426),roughness:.45,metalness:.55,side:THREE.DoubleSide});
+  const add=(geo,mat,x,y,z,parent)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;(parent||scene).add(m);return m};
+  // Base du coffret
+  add(new THREE.BoxGeometry(W,T,D),black,0,T/2,0);
+  add(new THREE.BoxGeometry(W,H,T),black,0,H/2,D/2-T/2);add(new THREE.BoxGeometry(W,H,T),black,0,H/2,-D/2+T/2);
+  add(new THREE.BoxGeometry(T,H,D-2*T),black,W/2-T/2,H/2,0);add(new THREE.BoxGeometry(T,H,D-2*T),black,-W/2+T/2,H/2,0);
+  add(new THREE.BoxGeometry(W-2*T,.02,D-2*T),liner,0,T+.01,0);
+  const by=H*.6,bh=.09;
+  add(new THREE.BoxGeometry(W+.014,bh,.007),band,0,by,D/2+.0035);add(new THREE.BoxGeometry(W+.014,bh,.007),band,0,by,-D/2-.0035);
+  add(new THREE.BoxGeometry(.007,bh,D+.014),band,W/2+.0035,by,0);add(new THREE.BoxGeometry(.007,bh,D+.014),band,-W/2-.0035,by,0);
+  // Dattes dans leurs caissettes
+  const rows=LAY[cfg.items]||LAY.large,Win=W-2*T-.1,Din=D-2*T-.1,rowP=Din/rows.length,cups={};let seed=1;
+  rows.forEach(([vk,n],ri)=>{
+   const v=VAR[vk],colP=Win/n,z=-Din/2+rowP*(ri+.5);cups[vk]=cups[vk]||cupGeo(v);
+   for(let ci=0;ci<n;ci++){
+    const r=rng(++seed*31),x=-Win/2+colP*(ci+.5),gp=new THREE.Group();gp.position.set(x+(r()-.5)*.02,T+.02,z+(r()-.5)*.02);gp.rotation.y=(r()-.5)*.25;scene.add(gp);
+    const cup=add(cups[vk],cupM,0,v.r*.475,0,gp);cup.scale.z=(v.len/2*1.02)/(v.r*1.2);
+    const m=new THREE.MeshPhysicalMaterial({color:new THREE.Color(v.col).offsetHSL((r()-.5)*.02,0,(r()-.5)*.04).convertSRGBToLinear(),roughness:v.rough,clearcoat:v.coat,clearcoatRoughness:.5});
+    const d=add(dateGeo(v,seed),m,0,v.r*.92,0,gp);d.rotation.set(Math.PI/2,0,(r()-.5)*.6)}});
+  // Deux dattes posées devant le coffret
+  const lv=VAR[rows[0][0]];[[W/2+.45,D/2+.15,.6],[W/2+.05,D/2+.55,-.4]].forEach(([x,z,ry],i)=>{
+   const m=new THREE.MeshPhysicalMaterial({color:lin(lv.col),roughness:lv.rough,clearcoat:lv.coat,clearcoatRoughness:.35});
+   const d=add(dateGeo(lv,90+i),m,x,lv.r*.9,z);d.rotation.set(Math.PI/2,0,ry)});
+  // Couvercle articulé sur l'arrière
+  const pivot=new THREE.Group();pivot.position.set(0,H,-D/2-.03);scene.add(pivot);
+  const LW=W+.06,LD=D+.06,LH=.24,topM=new THREE.MeshPhysicalMaterial({map:lidTex(cfg),roughness:.45,clearcoat:.3,clearcoatRoughness:.5,metalness:.05});
+  add(new THREE.BoxGeometry(LW,LH,LD),[black,black,topM,black,black,black],0,LH/2,LD/2,pivot);
+  const lband=new THREE.MeshStandardMaterial();setBand(lband,cfg.band);
+  add(new THREE.BoxGeometry(LW+.012,.03,.007),lband,0,.045,LD+.0035,pivot);
+  add(new THREE.BoxGeometry(.007,.03,LD+.012),lband,LW/2+.0035,.045,LD/2,pivot);add(new THREE.BoxGeometry(.007,.03,LD+.012),lband,-LW/2-.0035,.045,LD/2,pivot);
+  const card=new THREE.Mesh(new THREE.PlaneGeometry(2.1,1.35),new THREE.MeshStandardMaterial({map:cardTex(cfg),roughness:.8}));
+  card.rotation.x=Math.PI/2;card.position.set(0,-.004,LD/2);card.visible=!!cfg.card;pivot.add(card);
+  return{pivot,topM,card,band,lband}}
+ function loop(){
+  if(!st||!R.domElement.isConnected){raf=0;return}
+  raf=requestAnimationFrame(loop);
+  const p=R.domElement.parentElement,w=p.clientWidth,h=p.clientHeight;
+  if(w&&h&&(w!==st.w||h!==st.h)){st.w=w;st.h=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  st.lidA+=(st.target-st.lidA)*.06;st.pivot.rotation.x=-st.lidA*1.92;ctl.update();R.render(scene,cam)}
+ function mount(el,cfg){
+  if(!supported())return null;
+  try{if(!R)init()}catch(e){failed=true;return null}
+  if(scene)dispose(scene);
+  const parts=build(cfg);el.prepend(R.domElement);
+  const ar=(el.clientWidth||1)/(el.clientHeight||1),dist=ar>=1.2?7.6:8.9/Math.pow(Math.max(.7,Math.min(1,ar)),.8);
+  cam=new THREE.PerspectiveCamera(30,ar,.1,60);
+  const tgt=new THREE.Vector3(0,.55,-.2);cam.position.set(tgt.x+dist*.42,tgt.y+dist*.55,tgt.z+dist*.72);
+  if(ctl)ctl.dispose();
+  ctl=new THREE.OrbitControls(cam,R.domElement);ctl.target.copy(tgt);
+  Object.assign(ctl,{enableDamping:true,dampingFactor:.08,enablePan:false,minDistance:4.2,maxDistance:11,minPolarAngle:.25,maxPolarAngle:1.42,autoRotate:true,autoRotateSpeed:.9});
+  ctl.addEventListener("start",()=>{ctl.autoRotate=false});
+  const s=st=Object.assign(parts,{cfg:Object.assign({},cfg),lidA:0,target:0,w:0,h:0});
+  setTimeout(()=>{s.target=cfg.open===false?0:1},450);
+  if(!raf)loop();
+  const ctrl={
+   setOpen(o){s.target=o?1:0},isOpen:()=>s.target>0,
+   update(c){
+    if(s!==st)return;Object.assign(s.cfg,c);
+    const o1=s.topM.map;s.topM.map=lidTex(s.cfg);s.topM.needsUpdate=true;o1.dispose();
+    s.card.visible=!!s.cfg.card;const o2=s.card.material.map;s.card.material.map=cardTex(s.cfg);s.card.material.needsUpdate=true;o2.dispose();
+    setBand(s.band,s.cfg.band);setBand(s.lband,s.cfg.band)}};
+  // Redessine les textes quand les polices web sont chargées.
+  if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load(`600 100px ${SERIF}`),document.fonts.load(`italic 500 50px ${SERIF}`),document.fonts.load("600 24px Manrope")]).then(()=>ctrl.update({}),()=>{});
+  return ctrl}
+ return{mount,supported};
+})();
+</script>
 <script>
 {
 const ZONES={big:{fee:35,d:"1 à 2 jours"},mid:{fee:45,d:"2 à 4 jours"},far:{fee:60,d:"3 à 6 jours"}};
 const CITIES=[["Casablanca","big"],["Rabat","big"],["Marrakech","big"],["Fès","big"],["Meknès","big"],["Tanger","big"],["Agadir","big"],["Oujda","big"],["Kénitra","big"],["Errachidia","mid"],["Erfoud","mid"],["Ouarzazate","mid"],["Béni Mellal","mid"],["Tétouan","mid"],["Nador","mid"],["Safi","mid"],["Laâyoune","far"],["Dakhla","far"]].sort((a,b)=>a[0].localeCompare(b[0],"fr"));
-const LOT={code:"L26-K7QX4",coop:"Coopérative partenaire (exemple)",village:"Oasis du Ziz, Errachidia",harvest:"Octobre 2026",pack:"20 novembre 2026",onssa:"N° d'autorisation (exemple)"};
+const LOT={code:"L26-K7QX4",coop:"Coopérative partenaire (exemple)",village:"Oasis du Ziz, Errachidia",harvest:"Octobre 2026",pack:"20 novembre 2026",onssa:"N° d'autorisation (exemple)",producer:"Famille Aït Ali (exemple)",palms:"120 palmiers, irrigation par khettara",cal:"Jumbo",avg:"22 à 26 g par datte",hum:"21 %"};
 const P=[
- {id:1,name:"Majhoul Réserve",sub:"CALIBRE JUMBO",w:"1 kg",price:185,c:"#c8a96b",n:7,desc:"Les plus grosses Majhoul de la récolte, sélectionnées une à une. Chair fondante, notes de caramel et de miel."},
- {id:2,name:"Majhoul Classique",sub:"CALIBRE LARGE",w:"1 kg",price:130,c:"#b8955a",n:6,desc:"La Majhoul du Tafilalet dans sa version la plus juste, pour la table de tous les jours."},
- {id:3,name:"Boufeggous",sub:"VARIÉTÉ DU TAFILALET",w:"1 kg",price:85,c:"#a07c46",n:6,desc:"Fine, parfumée et légèrement sèche, la favorite des connaisseurs de la région."},
- {id:4,name:"Coffret Écrin",sub:"À OFFRIR",w:"750 g",price:160,c:"#c8a96b",n:5,desc:"Un écrin noir et or : vingt-quatre Majhoul et une rangée de Boufeggous, carte message incluse."}];
+ {id:1,name:"Majhoul Réserve",sub:"CALIBRE JUMBO",w:"1 kg",price:185,c:"#c8a96b",n:7,v3d:{items:"jumbo",sub:"Majhoul Réserve"},desc:"Les plus grosses Majhoul de la récolte, sélectionnées une à une. Chair fondante, notes de caramel et de miel."},
+ {id:2,name:"Majhoul Classique",sub:"CALIBRE LARGE",w:"1 kg",price:130,c:"#b8955a",n:6,v3d:{items:"large",sub:"Majhoul Classique"},desc:"La Majhoul du Tafilalet dans sa version la plus juste, pour la table de tous les jours."},
+ {id:3,name:"Boufeggous",sub:"VARIÉTÉ DU TAFILALET",w:"1 kg",price:85,c:"#a07c46",n:6,v3d:{items:"bouf",sub:"Boufeggous"},desc:"Fine, parfumée et légèrement sèche, la favorite des connaisseurs de la région."},
+ {id:4,name:"Coffret Écrin",sub:"À OFFRIR",w:"750 g",price:160,c:"#c8a96b",n:5,v3d:{items:"mix",sub:"Coffret Écrin"},desc:"Un écrin noir et or : vingt-quatre Majhoul et une rangée de Boufeggous, carte message incluse."}];
 const SEG={
  corp:{t:"Entreprises",h:"Coffrets cadeaux d'entreprise",p:"Ramadan, Aïd, fin d'année : offrez à vos équipes et à vos clients un cadeau qui porte l'image du Maroc.",li:["Coffrets Écrin personnalisés à votre logo, dès 50 unités","Carte message imprimée à vos couleurs","Livraison groupée au siège ou envoi à chaque destinataire","Facture professionnelle, paiement par virement"],tb:[["−8 %","50 à 199 coffrets"],["−12 %","200 à 499 coffrets"],["Devis","500 coffrets et plus"]]},
  horeca:{t:"Hôtellerie & restauration",h:"Approvisionnement CHR",p:"Une datte régulière en calibre et en qualité pour vos ftours, buffets, pâtisseries et services en chambre.",li:["Conditionnement vrac 5 kg et 10 kg","Livraisons programmées toute l'année","Calibres homogènes pour la présentation","Fiche technique et lot tracé pour vos audits qualité"],tb:[["−10 %","10 à 49 kg par mois"],["−15 %","50 à 199 kg par mois"],["Devis","200 kg et plus par mois"]]},
@@ -233,7 +419,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mad=n=>n.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/ | /g," ")+" MAD";
 const ICON={check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12.5l5 5L20 6.5"/></svg>',arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 12h17M14 6l6 6-6 6"/></svg>'};
-let cart={},orders=[],quotes=[],cur=null,view="home",pid=null,seg="corp",sent=null;
+let cart={},orders=[],quotes=[],cur=null,view="home",pid=null,seg="corp",sent=null,giftOn=false,multi=null,ctl3=null;
+let custom={company:"Atlas Conseil",msg:"Ramadan Moubarak à toute l'équipe. Merci pour cette belle année.",band:"or",qty:150};
 const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
 const sub=()=>Object.entries(cart).reduce((a,[id,q])=>a+P.find(p=>p.id==id).price*q,0);
 const box=p=>`<svg viewBox="0 0 240 260" width="78%" aria-hidden="true"><defs><linearGradient id="dg${p.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86502a"/><stop offset="1" stop-color="#341b0c"/></linearGradient></defs><ellipse cx="120" cy="216" rx="92" ry="9" fill="#000" opacity=".55"/><rect x="36" y="88" width="168" height="122" fill="#161411" stroke="${p.c}" stroke-width=".9"/><rect x="36" y="88" width="168" height="12" fill="#1f1c18"/><rect x="36" y="146" width="168" height="10" fill="${p.c}" opacity=".85"/><text x="120" y="132" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" letter-spacing="4.5" fill="#f2ece1">TAZDAYT</text><text x="120" y="182" text-anchor="middle" font-family="Manrope,sans-serif" font-size="7.5" letter-spacing="2" fill="${p.c}">${esc(p.name.toUpperCase())}</text>${Array.from({length:p.n},(_,i)=>{const x=58+i*(124/(p.n-1||1)),y=70+(i%2)*8;return`<ellipse cx="${x}" cy="${y}" rx="15" ry="9.5" fill="url(#dg${p.id})" transform="rotate(${-20+i*7} ${x} ${y})"/><ellipse cx="${x-4}" cy="${y-3}" rx="5" ry="2" fill="#fff" opacity=".2"/>`}).join("")}</svg>`;
@@ -241,60 +428,163 @@ const palm=`<svg viewBox="0 0 760 420" aria-hidden="true"><defs><radialGradient 
 const drawer=$("#drawer");
 const menu=o=>{drawer.classList.toggle("open",o);drawer.setAttribute("aria-hidden",String(!o));document.body.style.overflow=o?"hidden":""};
 $("#open").onclick=()=>menu(true);$("#close").onclick=()=>menu(false);
+const EUR=10.85,eur=n=>"≈ "+(n/EUR).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/ | /g," ")+" €";
+const MA=/^(?:\+212|00212|0)([5-7]\d{8})$/,clean=v=>v.replace(/[\s.\-()]/g,""),tok=n=>Array.from({length:n},()=>"abcdefghjkmnpqrstuvwxyz23456789"[Math.floor(Math.random()*31)]).join("");
+const viewer=(id,p)=>`<div class="v3d" id="${id}"><div class="ld">CHARGEMENT 3D…</div><span class="hint">GLISSEZ POUR FAIRE TOURNER</span><div class="ui"><button class="pill" type="button" data-lid>Fermer le coffret</button></div><div class="fb">${box(p||P[3])}</div></div>`;
+function mount3d(id,cfg){
+ const el=document.getElementById(id);if(!el)return null;
+ const c=window.T3D?T3D.mount(el,cfg):null;
+ if(!c){el.classList.add("nogl");return null}
+ el.classList.add("ready");
+ el.addEventListener("pointerdown",()=>{const h=el.querySelector(".hint");if(h)h.style.opacity=0},{once:true});
+ const b=el.querySelector("[data-lid]");b.onclick=()=>{const o=!c.isOpen();c.setOpen(o);b.textContent=o?"Fermer le coffret":"Ouvrir le coffret"};
+ return c}
+const SPLIT=[["Producteur (coopérative)",.42,"#c8a96b"],["Tri et conditionnement",.15,"#a8884f"],["Écrin et étiquetage",.12,"#85693f"],["Livraison et paiement",.12,"#625036"],["Maison TAZDAYT",.19,"#4a3f33"]];
+const split=price=>`<div class="split"><div class="bar" role="img" aria-label="Répartition du prix">${SPLIT.map(([l,s,c])=>`<i style="flex:${s};background:${c}"></i>`).join("")}</div><ul>${SPLIT.map(([l,s,c])=>`<li><i style="background:${c}"></i><span>${l}</span><span class="muted">${Math.round(s*100)} %</span><span>${mad(price*s)}</span></li>`).join("")}</ul><p class="muted small" style="margin-top:12px">Répartition d'exemple, à remplacer par tes vrais chiffres.</p></div>`;
+const zmap=()=>{const r=(s=>()=>(s=s*16807%2147483647)/2147483647)(42);let dots="";for(let i=0;i<150;i++){const t=r(),y=30+t*290,cx=300+Math.sin(y/42)*16+(t>.5?8:-6),x=cx+(r()-.5)*70*(.5+r());dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.2+r()*1.6).toFixed(1)}" fill="#c8a96b" opacity="${(.25+r()*.45).toFixed(2)}"/>`}
+ const C=[["Errachidia",70,-1],["Aoufous",150,1],["Erfoud",235,-1],["Rissani",295,1]];
+ return`<svg viewBox="150 0 380 340" role="img" aria-label="Carte de la vallée du Ziz, de Errachidia à Rissani, avec la palmeraie du lot"><path d="M300 0 C280 80 330 120 305 180 S290 280 315 340" stroke="#5c8aa6" stroke-width="2" fill="none" opacity=".75"/>${dots}<text x="318" y="20" fill="#7d7467" font-family="Manrope,sans-serif" font-size="11" letter-spacing="2">OUED ZIZ</text>${C.map(([n,y,s])=>{const x=300+Math.sin(y/42)*16;return`<circle cx="${x}" cy="${y}" r="4" fill="#f2ece1"/><text x="${x+s*14}" y="${y+4}" text-anchor="${s>0?"start":"end"}" fill="#f2ece1" font-family="Manrope,sans-serif" font-size="15">${n}</text>`}).join("")}<circle cx="340" cy="168" r="16" fill="none" stroke="#c8a96b" stroke-width="1.5"><animate attributeName="r" values="8;20;8" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="340" cy="168" r="5" fill="#c8a96b"/><text x="362" y="164" fill="#c8a96b" font-family="Manrope,sans-serif" font-size="15" font-weight="600">Lot ${LOT.code}</text><text x="362" y="184" fill="#a69c8d" font-family="Manrope,sans-serif" font-size="13">${LOT.producer}</text></svg>`};
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+function parseList(t){
+ const rows=t.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>l.split(l.includes(";")?";":l.includes("\t")?"\t":","));
+ if(rows.length&&/^(nom|name)/i.test(rows[0][0].trim()))rows.shift();
+ return rows.map(([n="",t="",c="",...a])=>{const tel=clean(t).match(MA),city=CITIES.find(x=>norm(x[0])===norm(c)),addr=a.join(", ").trim(),err=[];
+  if(!n.trim())err.push("nom manquant");if(!tel)err.push("téléphone invalide");if(!city)err.push(c.trim()?`ville « ${c.trim()} » inconnue`:"ville manquante");if(!addr)err.push("adresse manquante");
+  return{n:n.trim(),c:city?city[0]:c.trim(),fee:city?ZONES[city[1]].fee:0,err}})}
+const EXLIST=`nom;téléphone;ville;adresse
+Yassine Berrada;0661234501;Casablanca;Résidence Anfa, appt 12
+Nadia Tazi;0662345602;Rabat;14 avenue Fal Ould Oumeir, Agdal
+Omar Idrissi;0663456703;Marrakech;Villa 8, route de l'Ourika
+Leila Chraibi;0664567804;Tanger;Rue de Fès, immeuble Nour
+Hamza Ouali;066456;Fès;Bd Allal Ben Abdellah, n° 3
+Sara Bennani;0665678905;Casa;Maarif, rue Ibnou Mounir
+Mehdi Alami;0666789006;Agadir;Quartier Talborjt, n° 21
+Khadija Saidi;0667890107;Errachidia;Hay Al Massira, n° 40`;
 function go(v,arg){menu(false);view=v;if(v==="product")pid=arg;if(v==="pro"&&arg){seg=arg;sent=null}if(v==="order")cur=arg??cur;render();window.scrollTo(0,0)}
-function render(){document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="v-"+view);$("#count").textContent=count();$("#count").style.visibility=count()?"visible":"hidden";({home,shop,product,cart:cartV,checkout,pay,order,lot,pro,admin})[view]()}
-const card=p=>`<article class="pc"><button class="pic" data-go="product" data-arg="${p.id}" aria-label="${esc(p.name)}">${box(p)}</button><div class="bd"><small>${esc(p.sub)}</small><h3>${esc(p.name)}</h3><span class="price">${mad(p.price)} · ${esc(p.w)}</span><button class="lk" data-add="${p.id}">Ajouter au panier</button></div></article>`;
+function render(){document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="v-"+view);$("#count").textContent=count();$("#count").style.visibility=count()?"visible":"hidden";({home,shop,product,cart:cartV,checkout,pay,order,lot,pro,admin,gift})[view]()}
+const card=p=>`<article class="pc"><button class="pic" data-go="product" data-arg="${p.id}" aria-label="${esc(p.name)}, vue 3D">${box(p)}<span class="b3d">3D</span></button><div class="bd"><small>${esc(p.sub)}</small><h3>${esc(p.name)}</h3><span class="price">${mad(p.price)} · ${esc(p.w)}</span><button class="lk" data-add="${p.id}">Ajouter au panier</button></div></article>`;
 function home(){
  $("#v-home").innerHTML=`<div class="hero"><div class="art">${palm}</div><div class="wrap tx"><span class="kicker" style="color:#c8a96b">MAISON DE DATTES · TAFILALET</span><h1>La Majhoul du Tafilalet, <em>à son plus haut niveau.</em></h1><p class="lead">Dattes sélectionnées à la main auprès des coopératives des oasis d'Errachidia, tracées de l'arbre jusqu'à votre table.</p><div class="ctas"><button class="btn" data-go="shop">Découvrir la collection</button><button class="btn line" data-go="pro">Espace professionnels</button></div></div></div>
  <div class="trust"><div class="wrap">${[["IGP","Majhoul de Tafilalet",'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>'],["ONSSA","Conditionneur autorisé",'<path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'],["Traçabilité","QR code sur chaque boîte",'<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>'],["Paiement CMI","Sécurisé 3-D Secure",'<rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 10h18M7 15h4"/>'],["Livraison","Partout au Maroc",'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>']].map(([b,t,ic])=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">${ic}</svg><b>${b}</b>${t}</div>`).join("")}</div></div>
- <div class="sect"><div class="wrap"><div class="head"><span class="kicker">LA COLLECTION</span><h2>Quatre dattes, une même exigence</h2><p>Chaque boîte vient d'un lot identifié, récolté dans les oasis du Ziz. Produits et prix d'exemple.</p></div><div class="grid">${P.map(card).join("")}</div><div class="center"><button class="btn line" data-go="shop">Voir toute la collection</button></div></div></div>
+ <div class="sect"><div class="wrap"><div class="head"><span class="kicker">LA COLLECTION</span><h2>Quatre dattes, une même exigence</h2><p>Chaque boîte vient d'un lot identifié, récolté dans les oasis du Ziz. Ouvrez chaque coffret en 3D. Produits et prix d'exemple.</p></div><div class="grid">${P.map(card).join("")}</div><div class="center"><button class="btn line" data-go="shop">Voir toute la collection</button></div></div></div>
  <div class="sect story"><div class="wrap"><div class="head"><span class="kicker">DE L'OASIS À L'ÉCRIN</span><h2>Une datte dont on connaît l'histoire</h2></div><div class="steps3"><div><div class="n">i.</div><h3>Récoltée dans les oasis</h3><p>Achetée directement aux coopératives du Ziz, au juste prix, à pleine maturité.</p></div><div><div class="n">ii.</div><h3>Triée à la main</h3><p>Calibre, texture et couleur contrôlés pièce par pièce dans une unité autorisée par l'ONSSA.</p></div><div><div class="n">iii.</div><h3>Tracée jusqu'à vous</h3><p>Un QR code sur chaque boîte : coopérative, village, dates de récolte et de conditionnement.</p><button class="lk" data-go="lot">Voir un exemple de lot</button></div></div></div></div>
  <div class="sect quote"><div class="wrap"><span class="kicker">NOTRE PROMESSE</span><h2>« Une datte du Tafilalet, choisie comme un grand cru. »</h2><div class="rule"></div><p class="muted">La maison TAZDAYT</p></div></div>
+ <div class="sect story"><div class="wrap mr"><div><span class="kicker">MAROCAINS DU MONDE</span><h2>Offrez le Tafilalet depuis l'étranger</h2><p>Payez depuis la France, la Belgique ou l'Espagne. Votre proche reçoit un lien sur WhatsApp, découvre votre message et choisit lui-même son adresse de livraison.</p></div><button class="btn" data-go="product" data-arg="4">Offrir un coffret</button></div></div>
  <div class="sect proband"><div class="wrap"><div class="head"><span class="kicker" style="color:#c8a96b">PROFESSIONNELS</span><h2>Le partenaire datte des entreprises, de l'hôtellerie et des revendeurs</h2><p>Tarifs dégressifs, personnalisation à votre marque, facture professionnelle et interlocuteur dédié.</p></div><div class="seglist">${Object.entries(SEG).map(([k,s])=>`<button data-go="pro" data-arg="${k}"><div><h3>${s.t}</h3><p>${esc(s.h)}</p></div>${ICON.arrow}</button>`).join("")}</div><div class="center"><button class="btn" data-go="pro" style="background:#c8a96b;border-color:#c8a96b;color:#0d0c0a">Demander un devis</button></div></div></div>`;
 }
 function shop(){$("#v-shop").innerHTML=`<div class="wrap page"><div class="head"><span class="kicker">BOUTIQUE</span><h1>La collection</h1><p>Livraison partout au Maroc · paiement par carte sécurisé · produits d'exemple</p></div><div class="grid">${P.map(card).join("")}</div></div>`}
-function product(){
- const p=P.find(x=>x.id==pid);let q=1;
- const draw=()=>{$("#v-product").innerHTML=`<div class="wrap page"><button class="lk back" data-go="shop">← La collection</button><div class="pd"><div class="pic">${box(p)}</div><div><span class="kicker">${esc(p.sub)}</span><h1>${esc(p.name)}</h1><p style="font-size:20px;margin-top:14px">${mad(p.price)}</p><p class="desc">${esc(p.desc)}</p><div class="specs"><div><span>Poids net</span><span>${esc(p.w)}</span></div><div><span>Origine</span><span>Oasis du Ziz, Tafilalet</span></div><div><span>Récolte</span><span>${LOT.harvest}</span></div><div><span>Lot</span><button class="lk" style="min-height:0;padding:0" data-go="lot">${LOT.code}</button></div></div><div class="buy"><div class="qty"><button id="qm" aria-label="Moins">−</button><span>${q}</span><button id="qp" aria-label="Plus">+</button></div><button class="btn" id="qa">Ajouter · ${mad(p.price*q)}</button></div><p class="small muted" style="margin-top:22px">Au-delà de 20 boîtes, profitez des <button class="lk" style="min-height:0;padding:0" data-go="pro" data-arg="corp">tarifs professionnels</button>.</p></div></div></div>`;
- $("#qm").onclick=()=>{q=Math.max(1,q-1);draw()};$("#qp").onclick=()=>{q=Math.min(20,q+1);draw()};$("#qa").onclick=()=>{cart[p.id]=Math.min(20,(cart[p.id]||0)+q);go("cart")}};
- draw();
-}
 function cartV(){
  const ids=Object.keys(cart);
  $("#v-cart").innerHTML=`<div class="wrap page"><div class="narrow"><h1>Panier</h1>${ids.length?`<div style="margin-top:28px">${ids.map(id=>{const p=P.find(x=>x.id==id);return`<div class="row"><div><b>${esc(p.name)}</b><span class="muted small">${mad(p.price)} · ${esc(p.w)}</span></div><div class="qty"><button data-q="${id}" data-d="-1" aria-label="Moins">−</button><span>${cart[id]}</span><button data-q="${id}" data-d="1" aria-label="Plus">+</button></div></div>`}).join("")}</div><div class="tot"><span>Sous-total</span><span>${mad(sub())}</span></div><p class="muted small" style="margin-bottom:32px">Livraison calculée selon votre ville à l'étape suivante.</p><button class="btn full" data-go="checkout">Passer commande</button><div style="text-align:center;margin-top:12px"><button class="lk" data-go="shop">Continuer mes achats</button></div>`:`<div class="empty" style="margin-top:28px"><p class="muted" style="margin-bottom:24px">Votre panier est vide.</p><button class="btn" data-go="shop">Découvrir la collection</button></div>`}</div></div>`;
 }
+function product(){
+ const p=P.find(x=>x.id==pid);let q=1;
+ $("#v-product").innerHTML=`<div class="wrap page"><button class="lk back" data-go="shop">← La collection</button><div class="pd"><div>${viewer("vp",p)}</div><div><span class="kicker">${esc(p.sub)}</span><h1>${esc(p.name)}</h1><p style="font-size:20px;margin-top:14px">${mad(p.price)}</p><p class="desc">${esc(p.desc)}</p><div class="specs"><div><span>Poids net</span><span>${esc(p.w)}</span></div><div><span>Origine</span><span>Oasis du Ziz, Tafilalet</span></div><div><span>Récolte</span><span>${LOT.harvest}</span></div><div><span>Lot</span><button class="lk" style="min-height:0;padding:0" data-go="lot">${LOT.code}</button></div></div><div class="buy"><div class="qty"><button id="pqm" aria-label="Moins">−</button><span id="pqv">${q}</span><button id="pqp" aria-label="Plus">+</button></div><button class="btn" id="pqa">Ajouter · ${mad(p.price)}</button></div><button class="btn line full" id="pqg" style="margin-top:12px">Offrir à un proche au Maroc</button><p class="small muted" style="margin-top:22px">Au-delà de 20 boîtes, profitez des <button class="lk" style="min-height:0;padding:0" data-go="pro" data-arg="corp">tarifs professionnels</button>.</p><h3 class="sub" style="margin-top:56px">Où va votre argent</h3>${split(p.price)}</div></div></div>`;
+ const upd=()=>{$("#pqv").textContent=q;$("#pqa").textContent=`Ajouter · ${mad(p.price*q)}`};
+ $("#pqm").onclick=()=>{q=Math.max(1,q-1);upd()};$("#pqp").onclick=()=>{q=Math.min(20,q+1);upd()};
+ $("#pqa").onclick=()=>{cart[p.id]=Math.min(20,(cart[p.id]||0)+q);go("cart")};
+ $("#pqg").onclick=()=>{cart[p.id]=Math.min(20,(cart[p.id]||0)+q);giftOn=true;go("checkout")};
+ mount3d("vp",{items:p.v3d.items,sub:p.v3d.sub,band:"or",open:true});
+}
 function checkout(){
  if(!count())return go("shop");
  $("#v-checkout").innerHTML=`<div class="wrap page"><div class="narrow"><button class="lk back" data-go="cart">← Panier</button><h1>Livraison</h1><form id="cf" novalidate style="margin-top:36px">
+ <div class="giftt"><input type="checkbox" id="gf" ${giftOn?"checked":""}><label for="gf"><b>Offrir à un proche au Maroc</b><span>Idéal depuis l'étranger : vous payez, votre proche reçoit un lien et choisit lui-même son adresse.</span></label></div>
+ <h3 class="sub" style="margin-bottom:18px">Vos coordonnées</h3>
  <div class="f"><label for="n">Nom complet</label><input id="n" autocomplete="name" value="Salma Benali"></div>
- <div class="two"><div class="f"><label for="t">Téléphone</label><input id="t" inputmode="tel" value="06 12 34 56 78"><span class="err" id="te"></span></div><div class="f"><label for="e">E-mail</label><input id="e" type="email" value="salma@exemple.ma"></div></div>
- <div class="f"><label for="c">Ville</label><select id="c"><option value="">Choisissez votre ville</option>${CITIES.map(([c,z])=>`<option value="${c}">${c} — ${ZONES[z].fee} MAD</option>`).join("")}</select><span class="err" id="ce"></span></div>
- <div class="f"><label for="a">Adresse</label><textarea id="a" rows="3">12 rue des Palmiers, appartement 4</textarea></div>
+ <div class="two"><div class="f"><label for="t" id="tl">Téléphone</label><input id="t" inputmode="tel" autocomplete="tel" value="06 12 34 56 78"><span class="err" id="te"></span></div><div class="f"><label for="e">E-mail</label><input id="e" type="email" autocomplete="email" value="salma@exemple.ma"></div></div>
+ <div id="gg"><h3 class="sub" style="margin:14px 0 18px">Le destinataire</h3>
+  <div class="two"><div class="f"><label for="gn">Prénom et nom</label><input id="gn" value="Fatima Benali"><span class="err" id="gne"></span></div><div class="f"><label for="gt2">Son WhatsApp au Maroc</label><input id="gt2" inputmode="tel" value="06 61 23 45 67"><span class="err" id="gte2"></span></div></div>
+  <div class="f"><label for="gm">Message sur la carte (glissée dans le coffret)</label><textarea id="gm" rows="3" maxlength="160">Pour toi maman, en attendant de te voir pour l'Aïd. Je t'embrasse fort.</textarea></div></div>
+ <div id="addr"><div class="f"><label for="c">Ville</label><select id="c"><option value="">Choisissez votre ville</option>${CITIES.map(([c,z])=>`<option value="${c}">${c} — ${ZONES[z].fee} MAD</option>`).join("")}</select><span class="err" id="ce"></span></div>
+ <div class="f"><label for="a">Adresse</label><textarea id="a" rows="3" autocomplete="street-address">12 rue des Palmiers, appartement 4</textarea></div></div>
  <div class="f chk"><input type="checkbox" id="cg"><label for="cg">J'accepte les conditions générales de vente</label></div><span class="err" id="cge"></span>
  <div class="box" id="sum" style="margin-top:12px"></div><button class="btn full" type="submit">Continuer vers le paiement</button></form></div></div>`;
- const upd=()=>{const c=CITIES.find(x=>x[0]===$("#c").value),f=c?ZONES[c[1]].fee:null;$("#sum").innerHTML=`<div class="specs" style="margin:0"><div><span>Sous-total</span><span>${mad(sub())}</span></div><div><span>Livraison${c?" · "+ZONES[c[1]].d:""}</span><span>${f===null?"selon la ville":mad(f)}</span></div></div><div class="tot"><span>Total</span><span>${mad(sub()+(f||0))}</span></div>`};
- $("#c").onchange=upd;upd();
- $("#cf").onsubmit=ev=>{ev.preventDefault();const m=$("#t").value.replace(/[\s.\-()]/g,"").match(/^(?:\+212|00212|0)([5-7]\d{8})$/);
-  $("#te").textContent=m?"":"Numéro marocain invalide.";$("#ce").textContent=$("#c").value?"":"Choisissez votre ville.";$("#cge").textContent=$("#cg").checked?"":"Merci d'accepter les CGV.";
-  if(!(m&&$("#c").value&&$("#cg").checked))return;const c=CITIES.find(x=>x[0]===$("#c").value),fee=ZONES[c[1]].fee;
-  cur={ref:"TZ2612-"+Array.from({length:5},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join(""),name:$("#n").value.trim(),tel:"+212"+m[1],email:$("#e").value.trim(),city:c[0],items:Object.entries(cart).map(([id,q])=>({p:P.find(x=>x.id==id),q})),fee,total:sub()+fee,status:"En attente de paiement",tracking:""};
-  orders.unshift(cur);cart={};go("pay")};
+ const GIFT_FEE=60;
+ const sync=()=>{$("#gg").hidden=!giftOn;$("#addr").hidden=giftOn;$("#tl").textContent=giftOn?"Votre téléphone (France, Maroc…)":"Téléphone"};
+ const upd=()=>{const c=CITIES.find(x=>x[0]===$("#c").value),f=giftOn?GIFT_FEE:c?ZONES[c[1]].fee:null;
+  $("#sum").innerHTML=`<div class="specs" style="margin:0"><div><span>Sous-total</span><span>${mad(sub())}</span></div><div><span>${giftOn?"Livraison partout au Maroc · tarif unique":"Livraison"+(c?" · "+ZONES[c[1]].d:"")}</span><span>${f===null?"selon la ville":mad(f)}</span></div></div><div class="tot"><span>Total</span><span>${mad(sub()+(f||0))}</span></div>${giftOn?`<p class="muted small">${eur(sub()+f)} · montant indicatif, débité en dirhams par votre banque</p>`:""}`};
+ $("#gf").onchange=()=>{giftOn=$("#gf").checked;sync();upd()};$("#c").onchange=upd;sync();upd();
+ $("#cf").onsubmit=ev=>{ev.preventDefault();
+  const tv=clean($("#t").value),m=tv.match(MA),intl=/^(?:\+|00)\d{8,15}$/.test(tv),telOk=giftOn?(m||intl):m,gm=clean($("#gt2").value).match(MA);
+  $("#te").textContent=telOk?"":giftOn?"Numéro invalide (ex. +33 6 12 34 56 78).":"Numéro marocain invalide.";
+  $("#ce").textContent=giftOn||$("#c").value?"":"Choisissez votre ville.";
+  $("#gne").textContent=!giftOn||$("#gn").value.trim()?"":"Indiquez le nom du destinataire.";
+  $("#gte2").textContent=!giftOn||gm?"":"Numéro marocain invalide.";
+  $("#cge").textContent=$("#cg").checked?"":"Merci d'accepter les CGV.";
+  if(!(telOk&&$("#cg").checked&&(giftOn?($("#gn").value.trim()&&gm):$("#c").value)))return;
+  const c=giftOn?null:CITIES.find(x=>x[0]===$("#c").value),fee=giftOn?GIFT_FEE:ZONES[c[1]].fee;
+  cur={ref:"TZ2612-"+tok(5).toUpperCase(),name:$("#n").value.trim(),tel:m?"+212"+m[1]:tv.replace(/^00/,"+"),email:$("#e").value.trim(),city:giftOn?"Choisie par le destinataire":c[0],items:Object.entries(cart).map(([id,q])=>({p:P.find(x=>x.id==id),q})),fee,total:sub()+fee,status:"En attente de paiement",tracking:"",
+   gift:giftOn?{to:$("#gn").value.trim(),telRaw:$("#gt2").value.trim(),tel:"+212"+gm[1],msg:$("#gm").value.trim(),token:tok(10),claimed:false}:null};
+  orders.unshift(cur);cart={};giftOn=false;go("pay")};
 }
 function pay(){
  const o=cur;
- $("#v-pay").innerHTML=`<div class="wrap page"><div class="narrow"><h1>Paiement</h1><p class="muted" style="margin:14px 0 36px">Commande ${o.ref} · ${esc(o.name)}, ${esc(o.city)}</p><div class="cmi"><div class="hd"><span>Paiement sécurisé CMI</span><span>3-D Secure</span></div><div class="in"><p style="margin-bottom:26px">Montant : <b>${mad(o.total)}</b></p><form id="pf" novalidate><div class="f"><label for="cn">Numéro de carte</label><input id="cn" inputmode="numeric" value="4000 0000 0000 0002"></div><div class="two"><div class="f"><label for="ex">Expiration</label><input id="ex" value="12/28"></div><div class="f"><label for="cv">CVV</label><input id="cv" inputmode="numeric" value="123"></div></div><button class="btn full" type="submit">Payer ${mad(o.total)}</button><button class="btn line full" type="button" id="decl" style="margin-top:12px">Simuler un refus de la banque</button></form><p class="muted small" style="margin-top:22px">Sur le vrai site, cette page est celle du CMI : les données bancaires ne passent jamais par TAZDAYT.</p></div></div></div></div>`;
+ $("#v-pay").innerHTML=`<div class="wrap page"><div class="narrow"><h1>Paiement</h1><p class="muted" style="margin:14px 0 36px">Commande ${o.ref} · ${esc(o.name)}${o.gift?" · cadeau pour "+esc(o.gift.to):", "+esc(o.city)}</p><div class="cmi"><div class="hd"><span>Paiement sécurisé CMI</span><span>3-D Secure</span></div><div class="in"><p style="margin-bottom:${o.gift?6:26}px">Montant : <b>${mad(o.total)}</b></p>${o.gift?`<p class="muted small" style="margin-bottom:26px">${eur(o.total)} · cartes françaises, belges, espagnoles… acceptées</p>`:""}<form id="pf" novalidate><div class="f"><label for="cn">Numéro de carte</label><input id="cn" inputmode="numeric" value="4000 0000 0000 0002"></div><div class="two"><div class="f"><label for="ex">Expiration</label><input id="ex" value="12/28"></div><div class="f"><label for="cv">CVV</label><input id="cv" inputmode="numeric" value="123"></div></div><button class="btn full" type="submit">Payer ${mad(o.total)}</button><button class="btn line full" type="button" id="decl" style="margin-top:12px">Simuler un refus de la banque</button></form><p class="muted small" style="margin-top:22px">Sur le vrai site, cette page est celle du CMI : les données bancaires ne passent jamais par TAZDAYT.</p></div></div></div></div>`;
  $("#pf").onsubmit=e=>{e.preventDefault();o.status="Payée";go("order",o)};$("#decl").onclick=()=>{o.status="Paiement échoué";go("order",o)};
 }
 function order(){
- const o=cur,st=["Payée","En préparation","Expédiée","Livrée"],i=st.indexOf(o.status);
- $("#v-order").innerHTML=`<div class="wrap page"><div class="narrow">${i===0?`<span class="kicker">MERCI</span><h1>Votre commande est confirmée</h1><p class="muted" style="margin-top:16px">Un e-mail de confirmation est envoyé à ${esc(o.email)}.</p>`:`<h1>Commande ${o.ref}</h1>`}<span class="status ${i>=0?"ok":"ko"}">${esc(o.status)}</span>${i<0?`<p class="muted" style="margin:16px 0 28px">Aucun montant n'a été débité.</p><button class="btn full" data-go="pay">Réessayer le paiement</button>`:`<ul class="tl">${st.map((s,k)=>`<li class="${k<=i?"on":""}">${s}${k===2&&o.tracking?" · suivi "+esc(o.tracking):""}</li>`).join("")}</ul>`}<div class="box" style="margin-top:28px"><div class="specs" style="margin:0">${o.items.map(it=>`<div><span>${it.q} × ${esc(it.p.name)}</span><span>${mad(it.p.price*it.q)}</span></div>`).join("")}<div><span>Livraison (${esc(o.city)})</span><span>${mad(o.fee)}</span></div></div><div class="tot"><span>Total</span><span>${mad(o.total)}</span></div></div><p class="muted small" style="margin-bottom:24px">Ouvrez « Gestion (démo) » dans le menu pour traiter cette commande comme le vendeur.</p><button class="btn line full" data-go="home">Retour à l'accueil</button></div></div>`;
+ const o=cur,st=["Payée","En préparation","Expédiée","Livrée"],i=st.indexOf(o.status),g=o.gift;
+ const url=g?`https://tazdayt.ma/cadeau/${g.token}`:"",wa=g?`https://wa.me/${g.tel.slice(1)}?text=${encodeURIComponent(`${o.name} vous offre un coffret de dattes TAZDAYT du Tafilalet. Choisissez votre adresse de livraison ici : ${url}`)}`:"";
+ const gb=g&&i>=0?`<div class="box"><span class="kicker">${g.claimed?"ADRESSE REÇUE":"LIEN CADEAU"}</span>${g.claimed?`<p>${esc(g.to)} a choisi d'être livré(e) à <b>${esc(g.city)}</b>. Nous préparons le coffret.</p>`:`<p>Envoyez ce lien à ${esc(g.to)} : il ouvre une page à son nom, avec votre message, pour choisir sa ville et son adresse.</p><div class="glink">${url}</div><div class="buy"><a class="btn" target="_blank" rel="noopener" href="${wa}">Envoyer par WhatsApp</a><button class="btn line" type="button" id="cpy">Copier le lien</button></div>`}<button class="lk" data-go="gift" style="margin-top:12px">Voir la page du destinataire (démo)</button></div>`:"";
+ $("#v-order").innerHTML=`<div class="wrap page"><div class="narrow">${i===0?`<span class="kicker">MERCI</span><h1>${g?"Votre cadeau est réglé":"Votre commande est confirmée"}</h1><p class="muted" style="margin-top:16px">Un e-mail de confirmation est envoyé à ${esc(o.email)}.</p>`:`<h1>Commande ${o.ref}</h1>`}<span class="status ${i>=0?"ok":"ko"}">${esc(o.status)}</span>${i<0?`<p class="muted" style="margin:16px 0 28px">Aucun montant n'a été débité.</p><button class="btn full" data-go="pay">Réessayer le paiement</button>`:`<ul class="tl">${(g&&!g.claimed?["Payée","Adresse choisie par "+g.to,"Expédiée","Livrée"]:st).map((s,k)=>`<li class="${k<=i?"on":""}">${esc(s)}${k===2&&o.tracking?" · suivi "+esc(o.tracking):""}</li>`).join("")}</ul>`}${gb}<div class="box" style="margin-top:28px"><div class="specs" style="margin:0">${o.items.map(it=>`<div><span>${it.q} × ${esc(it.p.name)}</span><span>${mad(it.p.price*it.q)}</span></div>`).join("")}<div><span>Livraison (${esc(g&&g.claimed?g.city:o.city)})</span><span>${mad(o.fee)}</span></div></div><div class="tot"><span>Total</span><span>${mad(o.total)}</span></div></div><p class="muted small" style="margin-bottom:24px">Ouvrez « Gestion (démo) » dans le menu pour traiter cette commande comme le vendeur.</p><button class="btn line full" data-go="home">Retour à l'accueil</button></div></div>`;
+ const cp=$("#cpy");if(cp)cp.onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{cp.textContent="Lien copié ✓"},()=>{cp.textContent="Copie impossible"})};
+}
+function gift(){
+ const o=cur,g=o&&o.gift;if(!g)return go("home");const first=o.items[0].p;
+ $("#v-gift").innerHTML=`<div class="prohero"><div class="wrap"><span class="kicker" style="color:#c8a96b">UN CADEAU POUR VOUS</span><h1>${esc(g.to)}, ${esc(o.name)} vous offre des dattes du Tafilalet</h1><p class="lead">Ouvrez le coffret, lisez le message, puis choisissez où le recevoir.</p></div></div>
+ <div class="wrap page"><div class="pd"><div>${viewer("vg",first)}</div><div>${g.msg?`<p class="msg">« ${esc(g.msg)} »<br><span class="small muted" style="font-style:normal;font-family:Manrope,sans-serif">— ${esc(o.name)}</span></p>`:""}<div class="specs">${o.items.map(it=>`<div><span>${it.q} × ${esc(it.p.name)}</span><span>${esc(it.p.w)}</span></div>`).join("")}<div><span>Livraison</span><span>Offerte</span></div></div>
+ ${g.claimed?`<div class="box done">${ICON.check}<span class="kicker">C'EST NOTÉ</span><h3>Votre cadeau arrive</h3><p class="muted" style="margin:12px 0 0">Livraison à ${esc(g.city)} sous ${ZONES[CITIES.find(x=>x[0]===g.city)[1]].d}. Le livreur vous appellera au ${esc(g.telRaw)}.</p></div><button class="btn line full" data-go="order">Revenir à la commande (côté acheteur)</button>`
+ :`<form id="gfm" novalidate><div class="f"><label for="gc">Votre ville</label><select id="gc"><option value="">Choisissez votre ville</option>${CITIES.map(([c])=>`<option>${c}</option>`).join("")}</select><span class="err" id="gce"></span></div><div class="f"><label for="ga">Adresse</label><textarea id="ga" rows="3" autocomplete="street-address">Derb Lalla Aïcha, n° 8</textarea><span class="err" id="gae"></span></div><div class="f"><label for="gt">Téléphone</label><input id="gt" inputmode="tel" value="${esc(g.telRaw)}"><span class="err" id="gte"></span></div><button class="btn full" type="submit">Recevoir mon cadeau</button><p class="muted small" style="margin-top:14px">Rien à payer : ${esc(o.name)} a déjà tout réglé.</p></form>`}</div></div></div>`;
+ mount3d("vg",{items:first.v3d.items,sub:first.v3d.sub,band:"or",open:true,card:g.msg||"Avec toute mon affection.",from:o.name});
+ const f=$("#gfm");if(f)f.onsubmit=e=>{e.preventDefault();const m=clean($("#gt").value).match(MA);
+  $("#gce").textContent=$("#gc").value?"":"Choisissez votre ville.";$("#gae").textContent=$("#ga").value.trim()?"":"Indiquez votre adresse.";$("#gte").textContent=m?"":"Numéro marocain invalide.";
+  if(!($("#gc").value&&$("#ga").value.trim()&&m))return;
+  Object.assign(g,{claimed:true,city:$("#gc").value,address:$("#ga").value.trim(),telRaw:$("#gt").value.trim(),tel:"+212"+m[1]});gift();window.scrollTo(0,0)};
 }
 function lot(){
- $("#v-lot").innerHTML=`<div class="wrap page"><div class="narrow"><span class="kicker">TRAÇABILITÉ</span><h1>Lot ${LOT.code}</h1><p class="muted" style="margin:18px 0 40px">La page qui s'ouvre en scannant le QR code de la boîte. Données d'exemple.</p><div class="specs"><div><span>Coopérative</span><span>${esc(LOT.coop)}</span></div><div><span>Oasis</span><span>${esc(LOT.village)}</span></div><div><span>Récolte</span><span>${LOT.harvest}</span></div><div><span>Conditionnement</span><span>${LOT.pack}</span></div><div><span>Autorisation ONSSA</span><span>${esc(LOT.onssa)}</span></div><div><span>Indication géographique</span><span>IGP Majhoul de Tafilalet</span></div></div><button class="btn" data-go="shop">Découvrir la collection</button></div></div>`;
+ $("#v-lot").innerHTML=`<div class="wrap page"><div class="narrow"><span class="kicker">TRAÇABILITÉ</span><h1>Lot ${LOT.code}</h1><p class="muted" style="margin:18px 0 36px">La page qui s'ouvre en scannant le QR code de la boîte. Données d'exemple.</p>
+ <div class="lmap">${zmap()}</div>
+ <h3 class="sub" style="margin-bottom:6px">L'origine</h3><div class="specs"><div><span>Producteur</span><span>${esc(LOT.producer)}</span></div><div><span>Coopérative</span><span>${esc(LOT.coop)}</span></div><div><span>Oasis</span><span>${esc(LOT.village)}</span></div><div><span>Palmeraie</span><span style="text-align:right">${esc(LOT.palms)}</span></div><div><span>Indication géographique</span><span>IGP Majhoul de Tafilalet</span></div></div>
+ <h3 class="sub" style="margin-bottom:6px">La qualité mesurée</h3><div class="specs"><div><span>Calibre</span><span>${LOT.cal}</span></div><div><span>Poids moyen</span><span>${LOT.avg}</span></div><div><span>Humidité</span><span>${LOT.hum}</span></div><div><span>Récolte</span><span>${LOT.harvest}</span></div><div><span>Conditionnement</span><span>${LOT.pack}</span></div><div><span>Autorisation ONSSA</span><span>${esc(LOT.onssa)}</span></div></div>
+ <h3 class="sub">Où va le prix d'une boîte</h3><p class="muted small" style="margin-top:6px">Exemple sur la Majhoul Réserve à ${mad(185)}.</p>${split(185)}
+ <div class="box" style="margin-top:44px"><span class="kicker">BIENTÔT</span><h3 class="sub">Adoptez un palmier de cette palmeraie</h3><p class="muted" style="margin-top:12px">Parrainez un arbre pour un an et recevez sa récolte à la saison, avec des nouvelles de la palmeraie.</p></div>
+ <button class="btn" data-go="shop">Découvrir la collection</button></div></div>`;
+}
+const corpBlocks=()=>`<div class="sect"><div class="wrap"><div class="head"><span class="kicker">PERSONNALISATION EN 3D</span><h2>Votre coffret, à votre nom</h2><p>Tapez le nom de votre entreprise et votre message : le coffret se met à jour en direct. Faites-le tourner du doigt.</p></div><div class="cz"><div>${viewer("vz",P[3])}</div><form class="box" id="czf" novalidate>
+ <div class="f"><label for="zc">Nom sur le couvercle</label><input id="zc" maxlength="26" value="${esc(custom.company)}"></div>
+ <div class="f"><label for="zm">Message de la carte</label><textarea id="zm" rows="3" maxlength="160">${esc(custom.msg)}</textarea></div>
+ <div class="f"><label id="zbl">Ruban</label><div class="swatch" role="radiogroup" aria-labelledby="zbl">${[["or","Or","#c8a96b"],["argent","Argent","#d3d6db"],["bordeaux","Bordeaux","#6e1a26"]].map(([v,l,c])=>`<label><input type="radio" name="zb" value="${v}" ${custom.band===v?"checked":""}><i style="background:${c}"></i>${l}</label>`).join("")}</div></div>
+ <div class="f"><label for="zq">Nombre de coffrets</label><input id="zq" type="number" inputmode="numeric" min="1" max="5000" value="${custom.qty}"></div>
+ <div id="zest"></div><button class="btn full" type="button" id="zuse">Utiliser pour ma demande de devis</button></form></div></div></div>
+<div class="sect" style="padding-top:0"><div class="wrap"><div class="narrow" style="max-width:820px"><div class="head"><span class="kicker">ENVOI MULTI-ADRESSES</span><h2>Une liste, chaque destinataire livré chez lui</h2><p>Collez la liste de vos collaborateurs ou clients depuis Excel, ou importez un fichier CSV : chaque ligne est vérifiée, puis chacun est livré chez lui, partout au Maroc.</p></div>
+ <div class="box"><form novalidate onsubmit="return false"><div class="f"><label for="ml">Une ligne par personne : nom ; téléphone ; ville ; adresse</label><textarea id="ml" rows="6" placeholder="Yassine Berrada;0661234501;Casablanca;Résidence Anfa, appt 12"></textarea></div></form>
+ <div class="buy"><button class="btn line" type="button" id="mex">Charger un exemple</button><span class="btn line file">Importer un CSV<input type="file" id="mfile" accept=".csv,text/csv,text/plain" aria-label="Importer un fichier CSV"></span><button class="btn" type="button" id="mgo">Vérifier la liste</button></div><div id="mres"></div></div></div></div></div>`;
+const czEst=()=>{const q=custom.qty,d=q>=500?null:q>=200?.12:q>=50?.08:0,base=160*q,perso=12*q;
+ $("#zest").innerHTML=`<div class="specs" style="margin:6px 0 0"><div><span>${q} × Coffret Écrin</span><span>${mad(base)}</span></div><div><span>Personnalisation (12 MAD / coffret)</span><span>${mad(perso)}</span></div><div><span>Remise volume</span><span>${d===null?"sur devis":d?"− "+Math.round(d*100)+" %":"—"}</span></div></div><div class="tot"><span>Estimation HT</span><span>${d===null?"Sur devis":mad((base+perso)*(1-d))}</span></div><p class="muted small" style="margin-bottom:22px">Tarifs d'exemple.</p>`};
+function corpWire(){
+ const cfg=()=>({items:"mix",sub:"COFFRET ÉCRIN",company:custom.company||"Votre entreprise",card:custom.msg,from:custom.company,band:custom.band,open:true});
+ ctl3=mount3d("vz",cfg());czEst();
+ let pend=0;
+ const upd=()=>{custom.company=$("#zc").value.trim();custom.msg=$("#zm").value.trim();custom.band=(document.querySelector('input[name=zb]:checked')||{}).value||"or";custom.qty=Math.min(5000,Math.max(1,parseInt($("#zq").value,10)||1));czEst();
+  if(ctl3&&!pend)pend=requestAnimationFrame(()=>{pend=0;ctl3.update(cfg())})};
+ $("#czf").addEventListener("input",upd);$("#czf").addEventListener("change",upd);
+ $("#zuse").onclick=()=>{if(!$("#qf")){sent=null;pro()}
+  $("#qc").value=custom.company||$("#qc").value;$("#qq").value=custom.qty+" coffrets";$("#qp").value="Coffrets Écrin personnalisés";
+  $("#qm").value=`Coffret Écrin personnalisé : couvercle « ${custom.company} », ruban ${custom.band}. Message : « ${custom.msg} »`+(multi?`\nEnvoi à ${multi.ok} adresses (liste vérifiée).`:"");
+  $("#qf").scrollIntoView({behavior:"smooth",block:"start"})};
+ const run=()=>{const rows=parseList($("#ml").value);
+  if(!rows.length){$("#mres").innerHTML=`<p class="err" style="margin-top:16px">La liste est vide.</p>`;multi=null;return}
+  const ok=rows.filter(r=>!r.err.length),ko=rows.length-ok.length,fees=ok.reduce((a,r)=>a+r.fee,0);multi={ok:ok.length,ko};
+  $("#mres").innerHTML=`<div class="tiles"><div><b>${ok.length}</b><span>destinataires valides</span></div><div><b style="color:${ko?"var(--err)":"var(--gold)"}">${ko}</b><span>à corriger</span></div><div><b>${fees.toLocaleString("fr-FR").replace(/\s/g," ")}</b><span>MAD de livraison estimée</span></div></div><div class="tw"><table class="mtab"><tbody>${rows.slice(0,50).map(r=>`<tr><td class="${r.err.length?"ko":"ok"}" aria-label="${r.err.length?"À corriger":"Valide"}">${r.err.length?"✗":"✓"}</td><td>${esc(r.n||"—")}</td><td>${esc(r.c||"—")}</td><td class="${r.err.length?"ko":"muted"}">${r.err.length?esc(r.err.join(", ")):mad(r.fee)}</td></tr>`).join("")}</tbody></table></div>${rows.length>50?`<p class="muted small" style="margin-top:10px">+ ${rows.length-50} autres lignes.</p>`:""}<p class="muted small" style="margin-top:14px">Tarif de livraison public ; un tarif pro est négocié selon le volume.</p>`};
+ $("#mex").onclick=()=>{$("#ml").value=EXLIST;run()};$("#mgo").onclick=run;
+ $("#mfile").onchange=e=>{const f=e.target.files[0];if(!f)return;
+  if(f.size>2e6){$("#mres").innerHTML=`<p class="err" style="margin-top:16px">Fichier trop lourd (2 Mo maximum).</p>`;return}
+  f.text().then(t=>{$("#ml").value=t;run()})};
 }
 function pro(){
  const s=SEG[seg],en=seg==="export";
- $("#v-pro").innerHTML=`<div class="prohero"><div class="wrap"><span class="kicker" style="color:#c8a96b">${en?"TRADE":"ESPACE PROFESSIONNELS"}</span><h1>${en?"Premium Moroccan dates, at scale":"Vos dattes premium, en volume et à votre image"}</h1><p class="lead">${en?"Traceable Majhoul and Boufeggous from the Tafilalet oases.":"Entreprises, hôtellerie-restauration, revendeurs et importateurs : une offre dédiée, des tarifs dégressifs et un interlocuteur unique."}</p><div class="tabs" role="tablist">${Object.entries(SEG).map(([k,v])=>`<button role="tab" aria-selected="${k===seg}" data-seg="${k}">${v.t}</button>`).join("")}</div></div></div>
+ $("#v-pro").innerHTML=`<div class="prohero"><div class="wrap"><span class="kicker" style="color:#c8a96b">${en?"TRADE":"ESPACE PROFESSIONNELS"}</span><h1>${en?"Premium Moroccan dates, at scale":"Vos dattes premium, en volume et à votre image"}</h1><p class="lead">${en?"Traceable Majhoul and Boufeggous from the Tafilalet oases.":"Entreprises, hôtellerie-restauration, revendeurs et importateurs : une offre dédiée, des tarifs dégressifs et un interlocuteur unique."}</p><div class="tabs" role="tablist">${Object.entries(SEG).map(([k,v])=>`<button role="tab" aria-selected="${k===seg}" data-seg="${k}">${v.t}</button>`).join("")}</div></div></div>${seg==="corp"?corpBlocks():""}
  <div class="sect" style="padding-top:clamp(56px,8vw,110px)"><div class="wrap offer"><div><span class="kicker">${esc(s.t.toUpperCase())}</span><h2>${esc(s.h)}</h2><p class="lead">${esc(s.p)}</p><ul class="checks">${s.li.map(x=>`<li>${ICON.check}<span>${esc(x)}</span></li>`).join("")}</ul><h3 class="sub">${en?"Indicative terms":"Remises indicatives"}</h3><div class="tiers">${s.tb.map(r=>`<div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join("")}</div><p class="muted small">${en?"Example figures, to be confirmed.":"Barème d'exemple, à définir selon tes coûts."}</p>
  <div class="faq"><h3 class="sub" style="margin-bottom:10px">${en?"Questions":"Questions fréquentes"}</h3>${(en?[["Can I get samples?","Yes, a sample box can be sent before any order."],["Do you offer private label?","Yes, subject to a minimum volume."]]:[["Puis-je recevoir des échantillons ?","Oui, une boîte d'échantillons peut être envoyée avant toute commande."],["Comment se passe le paiement ?","Facture professionnelle avec vos informations (ICE), paiement par virement. Acompte pour les commandes personnalisées."],["Quels délais pour des coffrets personnalisés ?","Environ trois semaines avant la date de livraison, davantage avant le Ramadan."],["Livrez-vous plusieurs adresses ?","Oui : livraison groupée ou envoi à chaque destinataire, partout au Maroc."]]).map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div>
  <div class="qbox">${sent?`<div class="box done">${ICON.check}<span class="kicker">${en?"REQUEST RECEIVED":"DEMANDE REÇUE"}</span><h3>${en?"Thank you":"Merci"}, ${esc(sent.company)}</h3><p class="muted" style="margin:16px 0 28px">${en?"Our team will reply within one business day with a quote.":"Votre demande "+sent.ref+" est enregistrée. Réponse sous 24 heures ouvrées avec une proposition chiffrée."}</p><button class="btn line" id="again">${en?"New request":"Nouvelle demande"}</button></div>`:`<form id="qf" class="box" novalidate><h3>${en?"Request a quote":"Demander un devis"}</h3><p class="intro">${en?"Reply within one business day.":"Réponse sous 24 heures ouvrées."}</p>
@@ -305,15 +595,16 @@ function pro(){
  <div class="f"><label for="qd">${en?"Desired date":"Date de livraison souhaitée"}</label><input id="qd" type="date" value="2027-01-25"></div>
  <div class="f"><label for="qm">${en?"Message":"Précisions (logo, adresses, conditionnement…)"}</label><textarea id="qm" rows="3"></textarea></div>
  <span class="err" id="qerr"></span><button class="btn full" type="submit">${en?"Send request":"Envoyer ma demande"}</button><p class="muted small" style="margin-top:16px">${en?"Demo: nothing is sent.":"Démo : rien n'est envoyé."}</p></form>`}</div></div></div>`;
+ if(seg==="corp")corpWire();
  if(!sent){$("#qf").onsubmit=e=>{e.preventDefault();const c=$("#qc").value.trim(),m=$("#qe").value.trim();if(!c||!/^\S+@\S+\.\S+$/.test(m)){$("#qerr").textContent=en?"Company and a valid e-mail are required.":"Société et e-mail valide obligatoires.";return}
-  sent={ref:"DV-"+String(quotes.length+101),company:c,seg:SEG[seg].t,product:$("#qp").value,qty:$("#qq").value.trim(),email:m,status:"Nouveau"};quotes.unshift(sent);pro();window.scrollTo(0,0)}}
+  sent={ref:"DV-"+String(quotes.length+101),company:c,seg:SEG[seg].t,product:$("#qp").value,qty:$("#qq").value.trim(),email:m,status:"Nouveau",addr:seg==="corp"&&multi?multi.ok:0};quotes.unshift(sent);pro();window.scrollTo(0,0)}}
  else $("#again").onclick=()=>{sent=null;pro()};
 }
 function admin(){
  const S=["En attente de paiement","Paiement échoué","Payée","En préparation","Expédiée","Livrée","Annulée"],QS=["Nouveau","Devis envoyé","Gagné","Perdu"];
  $("#v-admin").innerHTML=`<div class="wrap page adm"><span class="kicker">BACK-OFFICE · DÉMO</span><h1>Gestion</h1>
- <h2>Demandes de devis</h2>${quotes.length?quotes.map((q,i)=>`<div class="row"><div><b>${q.ref} · ${esc(q.company)}<span class="tag">${esc(q.seg)}</span></b><span class="muted small">${esc(q.product)} · ${esc(q.qty)} · ${esc(q.email)}</span></div><select data-qs="${i}" aria-label="Statut du devis">${QS.map(s=>`<option ${s===q.status?"selected":""}>${s}</option>`).join("")}</select></div>`).join(""):`<div class="empty"><p class="muted">Aucune demande. Envoyez-en une depuis l'espace professionnels.</p></div>`}
- <h2>Commandes en ligne</h2>${orders.length?orders.map((o,i)=>`<div class="row"><div><b>${o.ref} · ${mad(o.total)}</b><span class="muted small">${esc(o.name)} · ${esc(o.city)} · ${esc(o.tel)}<br>${o.items.map(it=>it.q+"× "+esc(it.p.name)).join(", ")}</span>${["Payée","En préparation"].includes(o.status)?`<div class="buy" style="margin-top:12px"><input id="tr${i}" placeholder="N° de suivi" style="padding:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1;min-width:140px"><button class="btn" data-ship="${i}">Expédier</button></div>`:""}${o.tracking?`<span class="small muted">Suivi : ${esc(o.tracking)}</span>`:""}</div><select data-st="${i}" aria-label="Statut">${S.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select></div>`).join(""):`<div class="empty"><p class="muted">Aucune commande. Passez-en une depuis la boutique.</p></div>`}</div>`;
+ <h2>Demandes de devis</h2>${quotes.length?quotes.map((q,i)=>`<div class="row"><div><b>${q.ref} · ${esc(q.company)}<span class="tag">${esc(q.seg)}</span></b><span class="muted small">${esc(q.product)} · ${esc(q.qty)}${q.addr?" · "+q.addr+" adresses":""} · ${esc(q.email)}</span></div><select data-qs="${i}" aria-label="Statut du devis">${QS.map(s=>`<option ${s===q.status?"selected":""}>${s}</option>`).join("")}</select></div>`).join(""):`<div class="empty"><p class="muted">Aucune demande. Envoyez-en une depuis l'espace professionnels.</p></div>`}
+ <h2>Commandes en ligne</h2>${orders.length?orders.map((o,i)=>`<div class="row"><div><b>${o.ref} · ${mad(o.total)}${o.gift?'<span class="tag">CADEAU</span>':""}</b><span class="muted small">${esc(o.name)} · ${o.gift?(o.gift.claimed?"pour "+esc(o.gift.to)+", "+esc(o.gift.city):"adresse en attente de "+esc(o.gift.to)):esc(o.city)} · ${esc(o.tel)}<br>${o.items.map(it=>it.q+"× "+esc(it.p.name)).join(", ")}</span>${["Payée","En préparation"].includes(o.status)&&(!o.gift||o.gift.claimed)?`<div class="buy" style="margin-top:12px"><input id="tr${i}" placeholder="N° de suivi" style="padding:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1;min-width:140px"><button class="btn" data-ship="${i}">Expédier</button></div>`:""}${o.tracking?`<span class="small muted">Suivi : ${esc(o.tracking)}</span>`:""}</div><select data-st="${i}" aria-label="Statut">${S.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select></div>`).join(""):`<div class="empty"><p class="muted">Aucune commande. Passez-en une depuis la boutique.</p></div>`}</div>`;
 }
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-seg]");if(t){seg=t.dataset.seg;sent=null;pro();return}
