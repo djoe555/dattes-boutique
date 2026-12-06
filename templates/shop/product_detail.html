@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load shop_tags %}
+{% block title %}{{ product.name }} — {{ SHOP_NAME }}{% endblock %}
+{% block meta_description %}{{ product.short_description|default:product.name }}{% endblock %}
+{% block content %}
+<article class="product">
+  <div class="product-img">
+    {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<div class="placeholder big">{{ product.get_variety_display }}</div>{% endif %}
+  </div>
+  <div class="product-info">
+    <h1>{{ product.name }}</h1>
+    <p class="price">{{ product.price_mad|mad }}
+      {% if product.compare_at_price_mad %}<s class="muted">{{ product.compare_at_price_mad|mad }}</s>{% endif %}
+    </p>
+    <p class="muted">Variété : {{ product.get_variety_display }} · Poids net : {{ product.weight_g|weight }}</p>
+    {% if product.description %}<div class="description">{{ product.description|linebreaks }}</div>{% endif %}
+
+    {% if product.lot %}
+      <div class="trace">
+        <strong>Origine tracée</strong><br>
+        {{ product.lot.cooperative }} — {{ product.lot.village }}
+        {% if product.lot.igp %}<br>IGP « Dattes Majhoul de Tafilalet »{% endif %}
+        <br><a href="{{ product.lot.get_absolute_url }}">Voir la fiche du lot {{ product.lot.code }}</a>
+      </div>
+    {% endif %}
+
+    {% if product.in_stock %}
+      <form method="post" action="{% url 'shop:cart_add' product.pk %}" class="add-form">
+        {% csrf_token %}
+        <label for="qty">Quantité</label>
+        <input id="qty" type="number" name="quantity" value="1" min="1" max="{{ product.stock|stringformat:'d' }}">
+        <button type="submit" class="btn">Ajouter au panier</button>
+      </form>
+    {% else %}
+      <p class="out">Épuisé pour le moment.</p>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

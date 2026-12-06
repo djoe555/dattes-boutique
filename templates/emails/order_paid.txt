@@ -1,0 +1,21 @@
+{% load shop_tags %}{% autoescape off %}Bonjour {{ order.full_name }},
+
+Merci pour votre commande ! Votre paiement est confirmé.
+
+Commande : {{ order.reference }}
+{% for item in items %}- {{ item.quantity }} x {{ item.product_name }} : {{ item.line_total_mad|mad }}
+{% endfor %}
+Livraison ({{ order.city.name }}) : {% if order.shipping_mad %}{{ order.shipping_mad|mad }}{% else %}offerte{% endif %}
+Total payé : {{ order.total_mad|mad }}
+
+Adresse de livraison :
+{{ order.full_name }}
+{{ order.address }}
+{{ order.city.name }}
+
+Nous préparons votre colis et vous enverrons le numéro de suivi dès l'expédition.
+Suivre votre commande : {{ site_url }}{{ order.get_absolute_url }}
+
+À très bientôt,
+{{ shop_name }}
+{% endautoescape %}

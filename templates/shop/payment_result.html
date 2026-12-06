@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Commande {{ order.reference }} — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+{% if order.status == "paid" or order.status == "preparing" or order.status == "shipped" or order.status == "delivered" %}
+  <h1>Merci, votre paiement est confirmé ✅</h1>
+  <p>Commande <strong>{{ order.reference }}</strong>. Un e-mail de confirmation a été envoyé à {{ order.email }}.</p>
+  <p><a class="btn" href="{{ order.get_absolute_url }}">Suivre ma commande</a></p>
+{% elif returned_ok %}
+  <h1>Paiement en cours de confirmation…</h1>
+  <p>Votre banque a répondu ; nous attendons la confirmation du CMI. Cette page se met à jour automatiquement.</p>
+  <meta http-equiv="refresh" content="5">
+  <p><a href="{{ order.get_absolute_url }}">Voir ma commande</a></p>
+{% else %}
+  <h1>Le paiement n'a pas abouti</h1>
+  <p>Aucun montant n'a été débité pour la commande {{ order.reference }}.</p>
+  {% if order.is_payable %}<p><a class="btn" href="{{ order.get_payment_url }}">Réessayer le paiement</a></p>{% endif %}
+{% endif %}
+{% endblock %}

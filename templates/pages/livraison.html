@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Livraison — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<article class="legal">
+<h1>Livraison partout au Maroc</h1>
+<p>Nos dattes sont préparées à Errachidia et expédiées dans tout le Royaume, y compris les petites villes.</p>
+<ul>
+  <li>Les frais et délais dépendent de votre ville ; ils sont affichés avant le paiement.</li>
+  <li>Vous recevez un numéro de suivi par e-mail dès l'expédition.</li>
+  <li>Les colis sont préparés après confirmation du paiement, du lundi au samedi.</li>
+  <li>Avant le Ramadan, commandez tôt : les délais peuvent s'allonger.</li>
+</ul>
+<p>Une question sur votre livraison ? <a href="mailto:{{ SHOP_CONTACT_EMAIL }}">{{ SHOP_CONTACT_EMAIL }}</a></p>
+</article>
+{% endblock %}

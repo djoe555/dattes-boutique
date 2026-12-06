@@ -1,0 +1,12 @@
+{% autoescape off %}Bonjour {{ order.full_name }},
+
+Bonne nouvelle : votre commande {{ order.reference }} vient d'être expédiée.
+
+Transporteur : {{ order.carrier|default:"—" }}
+Numéro de suivi : {{ order.tracking_number }}
+
+Suivre votre commande : {{ site_url }}{{ order.get_absolute_url }}
+
+Bonne dégustation,
+{{ shop_name }}
+{% endautoescape %}

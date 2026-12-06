@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load shop_tags %}
+{% block title %}Commande {{ order.reference }} — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<h1>Commande {{ order.reference }}</h1>
+<p class="status status-{{ order.status }}">{{ order.get_status_display }}</p>
+
+{% if order.is_payable %}
+  <p><a class="btn" href="{{ order.get_payment_url }}">Payer la commande</a></p>
+{% endif %}
+
+{% if order.tracking_number %}
+  <p><strong>Suivi du colis :</strong> {{ order.carrier|default:"Transporteur" }} — n° {{ order.tracking_number }}</p>
+{% endif %}
+
+<table class="table">
+  <thead><tr><th>Produit</th><th>Quantité</th><th>Total</th></tr></thead>
+  <tbody>
+  {% for item in items %}<tr><td>{{ item.product_name }}</td><td>{{ item.quantity }}</td><td>{{ item.line_total_mad|mad }}</td></tr>{% endfor %}
+  </tbody>
+  <tfoot>
+    <tr><td colspan="2">Livraison ({{ order.city.name }})</td><td>{% if order.shipping_mad %}{{ order.shipping_mad|mad }}{% else %}offerte{% endif %}</td></tr>
+    <tr><th colspan="2">Total</th><th>{{ order.total_mad|mad }}</th></tr>
+  </tfoot>
+</table>
+<p class="muted">Passée le {{ order.created_at|date:"d/m/Y à H:i" }}. Une question ? <a href="mailto:{{ SHOP_CONTACT_EMAIL }}?subject=Commande {{ order.reference }}">Écrivez-nous</a>.</p>
+{% endblock %}

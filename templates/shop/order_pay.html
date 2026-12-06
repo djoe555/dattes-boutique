@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load shop_tags %}
+{% block title %}Paiement {{ order.reference }} — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<h1>Paiement de la commande {{ order.reference }}</h1>
+{% if order.status == "payment_failed" %}<p class="msg msg-error">Le paiement précédent n'a pas abouti. Vous pouvez réessayer.</p>{% endif %}
+
+<div class="two-cols">
+  <section>
+    <h2>Livraison</h2>
+    <p>{{ order.full_name }}<br>{{ order.address|linebreaksbr }}<br>{{ order.city.name }}<br>{{ order.phone }}</p>
+  </section>
+  <aside class="summary">
+    <ul class="plain">
+      {% for item in items %}<li>{{ item.quantity }} × {{ item.product_name }} <span>{{ item.line_total_mad|mad }}</span></li>{% endfor %}
+    </ul>
+    <p>Sous-total : {{ order.subtotal_mad|mad }}<br>Livraison : {% if order.shipping_mad %}{{ order.shipping_mad|mad }}{% else %}offerte{% endif %}</p>
+    <p class="total">Total : {{ order.total_mad|mad }}</p>
+
+    {% if cmi_ready %}
+      <form method="post" action="{{ gateway_url }}">
+        {% for name, value in fields.items %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+        <button type="submit" class="btn btn-lg">Payer {{ order.total_mad|mad }} par carte</button>
+      </form>
+      <p class="muted small">Vous allez être redirigé vers la page sécurisée du CMI. Vos données bancaires ne transitent jamais par notre site.</p>
+    {% else %}
+      <p class="msg msg-error">Le paiement en ligne est momentanément indisponible. Merci de réessayer plus tard ou de nous contacter.</p>
+    {% endif %}
+
+    {% if allow_fake_payment %}
+      <form method="post" action="{% url 'shop:fake_payment' order.reference %}?t={{ order.access_token }}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-secondary">Simuler un paiement (développement)</button>
+      </form>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

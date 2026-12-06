@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Politique de confidentialité — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<article class="legal">
+<h1>Politique de confidentialité</h1>
+<p class="draft">⚠️ À compléter et à déclarer auprès de la CNDP (loi n° 09-08) avant la mise en ligne.</p>
+<h2>Responsable du traitement</h2>
+<p>[Prénom Nom], auto-entrepreneur — {{ SHOP_CONTACT_EMAIL }}.</p>
+<h2>Données collectées</h2>
+<p>Nom, téléphone, e-mail, adresse et ville de livraison, contenu et historique des commandes. Aucune donnée bancaire n'est collectée ni conservée par le site : le paiement est traité par le CMI.</p>
+<h2>Finalités</h2>
+<p>Traitement et livraison des commandes, service client, obligations comptables et fiscales. Aucune revente de données.</p>
+<h2>Destinataires</h2>
+<p>Le transporteur chargé de la livraison (nom, téléphone, adresse), le CMI pour le paiement, l'hébergeur du site.</p>
+<h2>Durée de conservation</h2>
+<p>[Durée] à compter de la dernière commande, sauf obligations légales de conservation plus longues.</p>
+<h2>Vos droits</h2>
+<p>Conformément à la loi n° 09-08, vous disposez d'un droit d'accès, de rectification et d'opposition, en écrivant à {{ SHOP_CONTACT_EMAIL }}.</p>
+<h2>Cookies</h2>
+<p>Le site utilise uniquement des cookies techniques nécessaires au panier et à la sécurité. Aucun cookie publicitaire sans votre accord.</p>
+<p class="muted">Récépissé CNDP n° [n°] — Dernière mise à jour : [date].</p>
+</article>
+{% endblock %}

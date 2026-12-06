@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load shop_tags %}
+{% block title %}Panier — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<h1>Votre panier</h1>
+{% if cart.lines %}
+  <table class="table">
+    <thead><tr><th>Produit</th><th>Prix</th><th>Quantité</th><th>Total</th></tr></thead>
+    <tbody>
+    {% for line in cart.lines %}
+      <tr>
+        <td><a href="{{ line.product.get_absolute_url }}">{{ line.product.name }}</a></td>
+        <td>{{ line.product.price_mad|mad }}</td>
+        <td>
+          <form method="post" action="{% url 'shop:cart_update' line.product.pk %}" class="inline">
+            {% csrf_token %}
+            <input type="number" name="quantity" value="{{ line.quantity }}" min="0" max="20" aria-label="Quantité">
+            <button type="submit" class="btn-link">Mettre à jour</button>
+          </form>
+        </td>
+        <td>{{ line.line_total_mad|mad }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr><th colspan="3">Sous-total</th><th>{{ cart.subtotal_mad|mad }}</th></tr></tfoot>
+  </table>
+  <p class="muted">Les frais de livraison sont calculés à l'étape suivante selon votre ville. Mettez 0 pour retirer un article.</p>
+  <p class="actions"><a href="{% url 'shop:home' %}">← Continuer mes achats</a> <a class="btn" href="{% url 'shop:checkout' %}">Commander</a></p>
+{% else %}
+  <p>Votre panier est vide. <a href="{% url 'shop:home' %}">Découvrir nos dattes</a></p>
+{% endif %}
+{% endblock %}

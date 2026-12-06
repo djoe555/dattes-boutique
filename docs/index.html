@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo boutique dattes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, terroir, boutique sérieuse
+   IDEA: l'étiquette d'une boîte de dattes de coopérative
+   PICTURE: boîtes de dattes dessinées en SVG, palmier en bandeau
+   COLOUR/TYPE: brun datte, or, sable ; Fraunces + Inter
+   LAYOUT: application mobile, une colonne, barre panier fixe */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#1c140d);--card:light-dark(#ffffff,#2a1e14);--ink:light-dark(#2b2118,#f3e9dc);--muted:light-dark(#7a6b5d,#b8a794);--brown:light-dark(#5b3a1e,#e2b77a);--gold:#c8892b;--sand:light-dark(#f4eadb,#33261a);--line:light-dark(#eadcc6,#45331f);--ok:light-dark(#1a7f37,#5fd38a);--err:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 10px}
+button,input,select,textarea{font:inherit;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--gold);color:#fff;font-weight:600;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.full{width:100%}.btn.ghost{background:transparent;color:var(--brown);border:1px solid var(--line)}
+.link{background:none;border:0;color:var(--brown);text-decoration:underline;cursor:pointer;padding:8px 0;min-height:44px}
+.muted{color:var(--muted)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:#2b2118;color:#f4eadb;font-size:13px;text-align:center;padding:6px 12px}
+.top{background:var(--brown);color:light-dark(#fff,#1c140d);position:sticky;top:0;z-index:5}
+.top .in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;gap:8px}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:19px;background:none;border:0;color:inherit;cursor:pointer;min-height:44px;padding:0}
+.cartbtn{background:none;border:1px solid currentColor;color:inherit;border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;font-weight:600}
+.cartbtn b{background:var(--gold);color:#fff;border-radius:999px;padding:0 7px;margin-left:6px}
+main{max-width:760px;margin:0 auto;padding:16px 16px 110px}
+</style>
+<div class="demo">Démo de l'interface — paiement simulé, rien n'est enregistré</div>
+<header class="top"><div class="in">
+  <button class="brand" data-go="home">Dattes du Tafilalet</button>
+  <nav><button class="link" data-go="admin" style="color:inherit;margin-right:6px">Gestion</button><button class="cartbtn" data-go="cart">Panier<b id="count">0</b></button></nav>
+</div></header>
+<main>
+
+<style>
+.hero{background:var(--sand);border-radius:18px;overflow:hidden;margin-bottom:20px}
+.hero svg{display:block;width:100%;height:auto}
+.hero .tx{padding:4px 18px 20px}
+.hero h1{font-size:clamp(28px,7vw,40px);color:var(--brown)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{background:var(--sand);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;padding:0;width:100%}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:18px}.price{font-weight:700;color:var(--brown);font-size:18px;white-space:nowrap}
+.card .btn{margin-top:auto}
+</style>
+<section id="v-home"></section>
+
+<style>
+.detail .pic{background:var(--sand);border-radius:18px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.trace{background:var(--sand);border-radius:14px;padding:12px 14px;margin:14px 0}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.qty span{min-width:28px;text-align:center;font-weight:600}
+</style>
+<section id="v-product" hidden></section>
+
+<style>
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .name{font-weight:600}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:14px 0}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sticky .in{max-width:760px;margin:0 auto}
+</style>
+<section id="v-cart" hidden></section>
+
+<style>
+form .f{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+form label{font-weight:600;font-size:15px}
+form input,form select,form textarea{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+form .err{color:var(--err);font-size:14px}
+form .chk{flex-direction:row;align-items:flex-start;gap:10px}
+form .chk input{width:22px;height:22px;margin-top:2px;flex:none}
+.box{background:var(--sand);border-radius:14px;padding:14px;margin-bottom:16px}
+</style>
+<section id="v-checkout" hidden></section>
+
+<style>
+.cmi{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.cmi .bar{background:#0d3b66;color:#fff;padding:12px 16px;font-weight:600;display:flex;justify-content:space-between}
+.cmi .in{padding:16px}
+.cardnum{letter-spacing:2px}
+.status{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:600;background:var(--sand)}
+.status.ok{color:var(--ok)}.status.ko{color:var(--err)}
+.steps{list-style:none;padding:0;margin:16px 0}
+.steps li{display:flex;gap:10px;align-items:center;padding:8px 0;color:var(--muted)}
+.steps li.done{color:var(--ink);font-weight:600}
+.steps i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}
+.steps li.done i{background:var(--ok);border-color:var(--ok)}
+</style>
+<section id="v-pay" hidden></section>
+<section id="v-order" hidden></section>
+<section id="v-lot" hidden></section>
+
+<style>
+.adm .row{align-items:flex-start}
+.adm select{padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.empty{background:var(--sand);border-radius:14px;padding:18px;text-align:center}
+</style>
+<section id="v-admin" hidden></section>
+
+</main>
+<div class="sticky" id="bar" hidden><div class="in"><button class="btn full" data-go="cart" id="barbtn"></button></div></div>
+
+<script>
+{
+const ZONES={big:{n:"Grandes villes",fee:35,d:"1–2 j"},mid:{n:"Autres villes",fee:45,d:"2–4 j"},far:{n:"Zones éloignées",fee:60,d:"3–6 j"}};
+const CITIES=[["Casablanca","big"],["Rabat","big"],["Marrakech","big"],["Fès","big"],["Meknès","big"],["Tanger","big"],["Agadir","big"],["Oujda","big"],["Kénitra","big"],["Errachidia","mid"],["Erfoud","mid"],["Ouarzazate","mid"],["Béni Mellal","mid"],["Tétouan","mid"],["Nador","mid"],["Safi","mid"],["Laâyoune","far"],["Dakhla","far"]].sort((a,b)=>a[0].localeCompare(b[0],"fr"));
+const LOT={code:"L26-K7QX4",coop:"Coopérative des palmiers (exemple)",village:"Oasis du Ziz, Errachidia",harvest:"octobre 2026",pack:"20/11/2026",onssa:"Autorisation n° (exemple)",igp:true};
+const P=[
+ {id:4,name:"Coffret Ramadan — Majhoul & Boufeggous",w:"1 kg",price:140,v:"Assortiment",c1:"#6b3f1f",c2:"#a8692f",desc:"500 g de Majhoul et 500 g de Boufeggous dans un coffret à offrir.",stock:30},
+ {id:1,name:"Majhoul calibre moyen",w:"1 kg",price:120,v:"Majhoul",c1:"#5b3317",c2:"#8a5326",desc:"Charnue et fondante, la reine des dattes du Tafilalet.",stock:50},
+ {id:2,name:"Majhoul gros calibre",w:"1 kg",price:165,v:"Majhoul",c1:"#4a2810",c2:"#7a451d",desc:"Les plus grosses pièces, triées à la main.",stock:20},
+ {id:3,name:"Boufeggous",w:"1 kg",price:80,v:"Boufeggous",c1:"#7a4a22",c2:"#b67a3e",desc:"Fine et parfumée, la préférée des connaisseurs.",stock:60}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mad=n=>n.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/ | /g," ")+" MAD";
+let cart={},orders=[],current=null,view="home",pid=null;
+const box=(p,big)=>`<svg viewBox="0 0 200 150" width="${big?"78%":"80%"}" aria-hidden="true"><ellipse cx="100" cy="132" rx="78" ry="9" fill="#000" opacity=".12"/><rect x="28" y="46" width="144" height="82" rx="8" fill="${p.c1}"/><rect x="28" y="46" width="144" height="14" fill="#000" opacity=".15"/><rect x="58" y="68" width="84" height="40" rx="5" fill="#f4eadb"/><text x="100" y="86" text-anchor="middle" font-family="Fraunces,serif" font-size="11" font-weight="700" fill="${p.c1}">${esc(p.v)}</text><text x="100" y="100" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#7a6b5d">${esc(p.w)} · Tafilalet</text>${[0,1,2,3,4].map(i=>`<ellipse cx="${50+i*25}" cy="${38-(i%2)*4}" rx="13" ry="8" fill="${p.c2}" transform="rotate(${i*14-24} ${50+i*25} ${38-(i%2)*4})"/><ellipse cx="${46+i*25}" cy="${35-(i%2)*4}" rx="5" ry="2" fill="#fff" opacity=".25"/>`).join("")}</svg>`;
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const sub=()=>Object.entries(cart).reduce((a,[id,q])=>a+P.find(p=>p.id==id).price*q,0);
+function go(v,arg){view=v;if(v==="product")pid=arg;if(v==="order"||v==="lot")current=arg??current;render();window.scrollTo(0,0)}
+function render(){
+ document.querySelectorAll("section").forEach(s=>s.hidden=s.id!=="v-"+view);
+ $("#count").textContent=count();
+ const showBar=count()>0&&(view==="home"||view==="product");$("#bar").hidden=!showBar;
+ if(showBar)$("#barbtn").textContent=`Voir le panier · ${count()} article${count()>1?"s":""} · ${mad(sub())}`;
+ ({home,product,cartV,checkout,pay,order,lot,admin}[view==="cart"?"cartV":view])();
+}
+function home(){
+ $("#v-home").innerHTML=`<div class="hero"><svg viewBox="0 0 720 210" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c776"/><stop offset="1" stop-color="#f4eadb"/></linearGradient></defs><rect width="720" height="210" fill="url(#sky)"/><circle cx="560" cy="70" r="34" fill="#fbe3a8"/><path d="M0 170 Q180 140 360 165 T720 158 V210 H0Z" fill="#d9a35b"/><path d="M0 188 Q220 165 430 185 T720 180 V210 H0Z" fill="#c8892b"/>${[[120,60],[205,80],[470,70]].map(([x,t])=>`<path d="M${x} 185 Q${x+6} ${t+60} ${x+2} ${t}" stroke="#5b3a1e" stroke-width="7" fill="none" stroke-linecap="round"/>${[-60,-25,15,50,85].map(a=>`<path d="M${x+2} ${t} q${Math.cos(a*Math.PI/180)*30} ${-12+Math.sin(a*Math.PI/180)*10} ${Math.cos(a*Math.PI/180)*58} ${18+Math.abs(a)/4}" stroke="#3f6b2a" stroke-width="9" fill="none" stroke-linecap="round"/>`).join("")}<circle cx="${x-4}" cy="${t+10}" r="6" fill="#7a3f17"/><circle cx="${x+8}" cy="${t+12}" r="6" fill="#8a4b1d"/>`).join("")}</svg><div class="tx"><h1>Dattes du Tafilalet, de l'oasis à votre table</h1><p class="muted">Majhoul et Boufeggous de coopératives d'Errachidia. Origine tracée, paiement par carte, livraison partout au Maroc.</p></div></div>
+ <p class="muted small">Produits et prix d'exemple.</p>
+ <div class="grid">${P.map(p=>`<article class="card"><button class="pic" data-go="product" data-arg="${p.id}" aria-label="${esc(p.name)}">${box(p)}</button><div class="body"><h3>${esc(p.name)}</h3><span class="muted small">${esc(p.w)} · ${esc(p.v)}</span><span class="price">${mad(p.price)}</span><button class="btn" data-add="${p.id}">Ajouter au panier</button></div></article>`).join("")}</div>`;
+}
+function product(){
+ const p=P.find(x=>x.id==pid);let q=1;
+ const draw=()=>{$("#v-product").innerHTML=`<button class="link" data-go="home">← Tous les produits</button><div class="detail"><div class="pic">${box(p,true)}</div><h1 style="font-size:30px">${esc(p.name)}</h1><p class="price">${mad(p.price)}</p><p class="muted">${esc(p.v)} · poids net ${esc(p.w)} · ${p.stock} en stock</p><p>${esc(p.desc)}</p><div class="trace"><b>Origine tracée</b><br>${esc(LOT.coop)} — ${esc(LOT.village)}<br>IGP « Dattes Majhoul de Tafilalet »<br><button class="link" data-go="lot">Voir la fiche du lot ${LOT.code}</button></div><div class="qty"><button id="qm" aria-label="Moins">−</button><span>${q}</span><button id="qp" aria-label="Plus">+</button><button class="btn" id="qa" style="flex:1">Ajouter · ${mad(p.price*q)}</button></div></div>`;
+  $("#qm").onclick=()=>{q=Math.max(1,q-1);draw()};$("#qp").onclick=()=>{q=Math.min(20,q+1);draw()};$("#qa").onclick=()=>{cart[p.id]=(cart[p.id]||0)+q;go("cart")}};
+ draw();
+}
+function cartV(){
+ const ids=Object.keys(cart);
+ $("#v-cart").innerHTML=`<h1>Votre panier</h1>${ids.length?ids.map(id=>{const p=P.find(x=>x.id==id);return`<div class="row"><div><div class="name">${esc(p.name)}</div><div class="muted small">${mad(p.price)} · ${esc(p.w)}</div></div><div class="qty"><button data-q="${id}" data-d="-1" aria-label="Moins">−</button><span>${cart[id]}</span><button data-q="${id}" data-d="1" aria-label="Plus">+</button></div></div>`}).join("")+`<div class="tot"><span>Sous-total</span><span>${mad(sub())}</span></div><p class="muted small">La livraison est calculée selon votre ville à l'étape suivante.</p><button class="btn full" data-go="checkout">Commander</button><p><button class="link" data-go="home">← Continuer mes achats</button></p>`:`<div class="empty">Votre panier est vide.<br><button class="btn" data-go="home" style="margin-top:12px">Découvrir nos dattes</button></div>`}`;
+}
+function checkout(){
+ if(!count())return go("home");
+ const opts=CITIES.map(([c,z])=>`<option value="${c}">${c} — livraison ${ZONES[z].fee} MAD</option>`).join("");
+ $("#v-checkout").innerHTML=`<button class="link" data-go="cart">← Panier</button><h1>Livraison</h1><form id="cf" novalidate>
+ <div class="f"><label for="n">Nom complet</label><input id="n" autocomplete="name" value="Salma Benali"></div>
+ <div class="f"><label for="t">Téléphone</label><input id="t" inputmode="tel" autocomplete="tel" value="06 12 34 56 78"><span class="err" id="te"></span></div>
+ <div class="f"><label for="e">E-mail</label><input id="e" type="email" autocomplete="email" value="salma@exemple.ma"></div>
+ <div class="f"><label for="c">Ville</label><select id="c"><option value="">Choisissez votre ville</option>${opts}</select><span class="err" id="ce"></span></div>
+ <div class="f"><label for="a">Adresse complète</label><textarea id="a" rows="3">12 rue des Palmiers, appartement 4</textarea></div>
+ <div class="f chk"><input type="checkbox" id="cg"><label for="cg" style="font-weight:400">J'accepte les conditions générales de vente</label></div><span class="err" id="cge"></span>
+ <div class="box" id="sum"></div>
+ <button class="btn full" type="submit">Continuer vers le paiement</button></form>`;
+ const upd=()=>{const c=CITIES.find(x=>x[0]===$("#c").value);const fee=c?ZONES[c[1]].fee:null;$("#sum").innerHTML=`<div class="row" style="border:0;padding:4px 0"><span>Sous-total</span><span>${mad(sub())}</span></div><div class="row" style="border:0;padding:4px 0"><span>Livraison${c?` (${ZONES[c[1]].d})`:""}</span><span>${fee===null?"selon la ville":mad(fee)}</span></div><div class="tot" style="padding-bottom:0"><span>Total</span><span>${mad(sub()+(fee||0))}</span></div>`};
+ $("#c").onchange=upd;upd();
+ $("#cf").onsubmit=ev=>{ev.preventDefault();let ok=true;const raw=$("#t").value.replace(/[\s.\-()]/g,"");const m=raw.match(/^(?:\+212|00212|0)([5-7]\d{8})$/);
+  $("#te").textContent=m?"":"Numéro marocain invalide (ex. : 0612345678).";$("#ce").textContent=$("#c").value?"":"Choisissez votre ville.";$("#cge").textContent=$("#cg").checked?"":"Vous devez accepter les CGV.";
+  ok=m&&$("#c").value&&$("#cg").checked;if(!ok)return;
+  const c=CITIES.find(x=>x[0]===$("#c").value),fee=ZONES[c[1]].fee;
+  const ref="DT2612-"+Array.from({length:5},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");
+  current={ref,name:$("#n").value.trim(),tel:"+212"+m[1],email:$("#e").value.trim(),city:c[0],addr:$("#a").value.trim(),items:Object.entries(cart).map(([id,q])=>({p:P.find(x=>x.id==id),q})),sub:sub(),fee,total:sub()+fee,status:"En attente de paiement",tracking:"",at:new Date()};
+  orders.unshift(current);cart={};go("pay")};
+}
+function pay(){
+ const o=current;
+ $("#v-pay").innerHTML=`<h1>Paiement de la commande ${o.ref}</h1><p class="muted small">Livraison : ${esc(o.name)}, ${esc(o.city)} · ${esc(o.tel)}</p>
+ <div class="cmi"><div class="bar"><span>Paiement sécurisé CMI</span><span>3-D Secure</span></div><div class="in">
+ <p>Montant : <b>${mad(o.total)}</b><br><span class="muted small">Commande ${o.ref}</span></p>
+ <form id="pf" novalidate><div class="f"><label for="cn">Numéro de carte</label><input id="cn" class="cardnum" inputmode="numeric" value="4000 0000 0000 0002"></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="f"><label for="ex">Expiration</label><input id="ex" value="12/28"></div><div class="f"><label for="cv">CVV</label><input id="cv" inputmode="numeric" value="123"></div></div>
+ <button class="btn full" type="submit">Payer ${mad(o.total)}</button>
+ <button class="btn ghost full" type="button" id="decl" style="margin-top:10px">Simuler un refus de la banque</button></form>
+ <p class="muted small" style="margin-bottom:0">Dans la vraie boutique, cette page est celle du CMI : vos données bancaires ne passent jamais par le site.</p></div></div>`;
+ $("#pf").onsubmit=e=>{e.preventDefault();o.status="Payée";o.paid=true;go("order",o)};
+ $("#decl").onclick=()=>{o.status="Paiement échoué";go("order",o)};
+}
+function order(){
+ const o=current;const st=["Payée","En préparation","Expédiée","Livrée"];const idx=st.indexOf(o.status);
+ $("#v-order").innerHTML=`${o.paid&&o.status==="Payée"?`<h1>Merci, paiement confirmé</h1><p>Un e-mail de confirmation est envoyé à ${esc(o.email)}.</p>`:`<h1>Commande ${o.ref}</h1>`}
+ <span class="status ${idx>=0?"ok":"ko"}">${esc(o.status)}</span>
+ ${idx<0?`<p>Aucun montant n'a été débité.</p><button class="btn full" data-go="pay">Réessayer le paiement</button>`:`<ul class="steps">${st.map((s,i)=>`<li class="${i<=idx?"done":""}"><i></i>${s}${i===2&&o.tracking?` · suivi ${esc(o.tracking)}`:""}</li>`).join("")}</ul>`}
+ <div class="box">${o.items.map(it=>`<div class="row" style="padding:6px 0"><span>${it.q} × ${esc(it.p.name)}</span><span>${mad(it.p.price*it.q)}</span></div>`).join("")}<div class="row" style="padding:6px 0"><span>Livraison (${esc(o.city)})</span><span>${mad(o.fee)}</span></div><div class="tot" style="padding-bottom:0"><span>Total</span><span>${mad(o.total)}</span></div></div>
+ <p class="muted small">Ouvrez « Gestion » en haut pour traiter cette commande comme le vendeur.</p><button class="btn ghost full" data-go="home">Retour à la boutique</button>`;
+}
+function lot(){
+ $("#v-lot").innerHTML=`<button class="link" data-go="home">← Boutique</button><h1>Traçabilité du lot ${LOT.code}</h1><p class="muted small">Page ouverte en scannant le QR code de la boîte. Données d'exemple.</p><div class="box"><p><b>Coopérative</b><br>${esc(LOT.coop)}</p><p><b>Village / oasis</b><br>${esc(LOT.village)}</p><p><b>Récolte</b><br>${LOT.harvest}</p><p><b>Conditionnement</b><br>${LOT.pack}</p><p><b>Autorisation sanitaire ONSSA</b><br>${LOT.onssa}</p><p style="margin:0"><b>Indication géographique</b><br>IGP « Dattes Majhoul de Tafilalet »</p></div>`;
+}
+function admin(){
+ const S=["En attente de paiement","Paiement échoué","Payée","En préparation","Expédiée","Livrée","Annulée"];
+ $("#v-admin").innerHTML=`<div class="adm"><h1>Gestion des commandes</h1><p class="muted small">Aperçu du back-office. Ici, saisir un n° de suivi passe la commande en « Expédiée » et prévient le client par e-mail.</p>${orders.length?orders.map((o,i)=>`<div class="row"><div><div class="name">${o.ref} · ${mad(o.total)}</div><div class="muted small">${esc(o.name)} · ${esc(o.city)} · ${esc(o.tel)}</div><div class="small">${o.items.map(it=>it.q+"× "+esc(it.p.name)).join(", ")}</div>${o.status==="Payée"||o.status==="En préparation"?`<div class="qty" style="margin-top:8px"><input id="tr${i}" placeholder="N° de suivi" style="padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><button class="btn" data-ship="${i}">Expédier</button></div>`:""}${o.tracking?`<div class="small muted">Suivi : ${esc(o.tracking)}</div>`:""}</div><select data-st="${i}" aria-label="Statut">${S.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select></div>`).join(""):`<div class="empty">Aucune commande pour l'instant.<br>Passez une commande dans la boutique pour la voir apparaître ici.</div>`}</div>`;
+}
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){go(g.dataset.go,g.dataset.arg);return}
+ const a=e.target.closest("[data-add]");if(a){const id=a.dataset.add;cart[id]=(cart[id]||0)+1;a.textContent="Ajouté ✓";setTimeout(render,600);$("#count").textContent=count();return}
+ const q=e.target.closest("[data-q]");if(q){const id=q.dataset.q;cart[id]=Math.min(20,(cart[id]||0)+Number(q.dataset.d));if(cart[id]<=0)delete cart[id];render();return}
+ const s=e.target.closest("[data-ship]");if(s){const o=orders[s.dataset.ship];const v=$("#tr"+s.dataset.ship).value.trim();if(!v){$("#tr"+s.dataset.ship).focus();return}o.tracking=v;o.status="Expédiée";render()}
+});
+document.addEventListener("change",e=>{const s=e.target.closest("[data-st]");if(s){orders[s.dataset.st].status=s.value;render()}});
+render();
+}
+</script>
+</body>
+</html>

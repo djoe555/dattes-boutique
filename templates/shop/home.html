@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load shop_tags %}
+{% block content %}
+<section class="hero">
+  <h1>Dattes du Tafilalet, de l'oasis à votre table</h1>
+  <p>Majhoul et Boufeggous sélectionnées auprès de coopératives de la région d'Errachidia. Origine tracée, paiement sécurisé, livraison partout au Maroc.</p>
+</section>
+
+<section class="grid">
+  {% for product in products %}
+    <article class="card">
+      <a href="{{ product.get_absolute_url }}" class="card-img">
+        {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">{% else %}<div class="placeholder">{{ product.get_variety_display }}</div>{% endif %}
+      </a>
+      <div class="card-body">
+        <h2><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h2>
+        {% if product.short_description %}<p class="muted">{{ product.short_description }}</p>{% endif %}
+        <p class="price">
+          {{ product.price_mad|mad }}
+          {% if product.compare_at_price_mad %}<s class="muted">{{ product.compare_at_price_mad|mad }}</s>{% endif %}
+        </p>
+        {% if product.in_stock %}
+          <form method="post" action="{% url 'shop:cart_add' product.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn">Ajouter au panier</button>
+          </form>
+        {% else %}
+          <p class="out">Épuisé</p>
+        {% endif %}
+      </div>
+    </article>
+  {% empty %}
+    <p>Les produits arrivent bientôt.</p>
+  {% endfor %}
+</section>
+{% endblock %}

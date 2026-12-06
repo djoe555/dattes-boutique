@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Conditions générales de vente — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<article class="legal">
+<h1>Conditions générales de vente</h1>
+<p class="draft">⚠️ Modèle à compléter (passages entre crochets) et à faire relire par un professionnel du droit marocain avant la mise en ligne.</p>
+
+<h2>1. Vendeur</h2>
+<p>Le site est exploité par [Prénom Nom], auto-entrepreneur, n° d'inscription au Registre national de l'auto-entrepreneur [n°], identifiant fiscal [IF], ICE [n°], adresse [adresse au Maroc], e-mail {{ SHOP_CONTACT_EMAIL }}.</p>
+
+<h2>2. Objet</h2>
+<p>Les présentes conditions régissent la vente en ligne de dattes et produits des oasis aux consommateurs résidant au Maroc, conformément à la loi n° 31-08 édictant des mesures de protection du consommateur.</p>
+
+<h2>3. Produits</h2>
+<p>Les produits sont décrits avec la plus grande exactitude possible (variété, poids net, origine). Les dattes proviennent de coopératives disposant d'une autorisation sanitaire de l'ONSSA. Les photos sont non contractuelles ; de légères variations de calibre et de couleur sont naturelles.</p>
+
+<h2>4. Prix</h2>
+<p>Les prix sont indiqués en dirhams marocains (MAD), toutes taxes comprises [préciser le régime de TVA applicable]. Les frais de livraison sont indiqués avant la validation de la commande, selon la ville de livraison.</p>
+
+<h2>5. Commande</h2>
+<p>La commande est définitive après acceptation des présentes conditions et confirmation du paiement par le Centre Monétique Interbancaire (CMI). Un e-mail récapitulatif est envoyé au client.</p>
+
+<h2>6. Paiement</h2>
+<p>Le paiement s'effectue par carte bancaire sur la page sécurisée du CMI (protocole 3-D Secure). Le vendeur n'a jamais accès aux données bancaires du client.</p>
+
+<h2>7. Livraison</h2>
+<p>Les livraisons sont effectuées partout au Maroc par [nom du ou des transporteurs], dans un délai indicatif précisé lors de la commande. Un numéro de suivi est communiqué par e-mail lors de l'expédition. En cas de colis endommagé, le client émet des réserves auprès du livreur et nous contacte sous 48 heures avec des photos.</p>
+
+<h2>8. Droit de rétractation</h2>
+<p>[À faire valider juridiquement : conditions du droit de rétractation prévu par la loi 31-08 pour la vente à distance, et éventuelles exceptions applicables aux denrées alimentaires.] Pour toute demande : {{ SHOP_CONTACT_EMAIL }}.</p>
+
+<h2>9. Réclamations et remboursements</h2>
+<p>Toute réclamation est adressée à {{ SHOP_CONTACT_EMAIL }} avec la référence de commande. En cas de produit non conforme, le vendeur propose un remplacement ou un remboursement, effectué sur la carte utilisée lors du paiement.</p>
+
+<h2>10. Données personnelles</h2>
+<p>Voir la <a href="{% url 'shop:privacy' %}">politique de confidentialité</a>.</p>
+
+<h2>11. Droit applicable</h2>
+<p>Les présentes conditions sont soumises au droit marocain. À défaut de solution amiable, les tribunaux compétents sont ceux de [ville].</p>
+<p class="muted">Dernière mise à jour : [date].</p>
+</article>
+{% endblock %}

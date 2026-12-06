@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Mentions légales — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<article class="legal">
+<h1>Mentions légales</h1>
+<p class="draft">⚠️ À compléter avant la mise en ligne.</p>
+<h2>Éditeur</h2>
+<p>[Prénom Nom], auto-entrepreneur — n° RNAE [n°] — IF [n°] — ICE [n°]<br>Adresse : [adresse]<br>E-mail : {{ SHOP_CONTACT_EMAIL }}{% if SHOP_CONTACT_PHONE %} — Tél. : {{ SHOP_CONTACT_PHONE }}{% endif %}</p>
+<h2>Directeur de la publication</h2>
+<p>[Prénom Nom]</p>
+<h2>Hébergement</h2>
+<p>[Nom de l'hébergeur du serveur, adresse, site web]</p>
+<h2>Propriété intellectuelle</h2>
+<p>Les textes, photos et logos du site sont la propriété de l'éditeur ou utilisés avec autorisation. Toute reproduction sans accord est interdite.</p>
+<h2>Protection des données</h2>
+<p>Traitement déclaré auprès de la CNDP sous le n° [n° de récépissé]. Voir la <a href="{% url 'shop:privacy' %}">politique de confidentialité</a>.</p>
+</article>
+{% endblock %}

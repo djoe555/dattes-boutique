@@ -1,0 +1,45 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SHOP_NAME }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Dattes Majhoul et Boufeggous du Tafilalet, livrées partout au Maroc.{% endblock %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{% url 'shop:home' %}" class="brand">{{ SHOP_NAME }}</a>
+      <nav>
+        <a href="{% url 'shop:home' %}">Nos dattes</a>
+        <a href="{% url 'shop:delivery' %}">Livraison</a>
+        <a href="{% url 'shop:cart_detail' %}" class="cart-link">Panier{% if cart_count %} <span class="badge">{{ cart_count }}</span>{% endif %}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}<li class="msg msg-{{ message.tags }}">{{ message }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>{{ SHOP_NAME }} — des oasis du Tafilalet jusqu'à chez vous.</p>
+      <p>
+        <a href="{% url 'shop:cgv' %}">CGV</a> ·
+        <a href="{% url 'shop:mentions' %}">Mentions légales</a> ·
+        <a href="{% url 'shop:privacy' %}">Confidentialité</a> ·
+        <a href="{% url 'shop:delivery' %}">Livraison</a>
+      </p>
+      <p>Contact : <a href="mailto:{{ SHOP_CONTACT_EMAIL }}">{{ SHOP_CONTACT_EMAIL }}</a>{% if SHOP_CONTACT_PHONE %} · {{ SHOP_CONTACT_PHONE }}{% endif %}</p>
+      <p class="secure">Paiement sécurisé par carte bancaire via le CMI (3-D Secure).</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% load shop_tags %}{% autoescape off %}Nouvelle commande payée : {{ order.reference }}
+
+Client : {{ order.full_name }} — {{ order.phone }} — {{ order.email }}
+Ville : {{ order.city.name }}
+Adresse : {{ order.address }}
+{% if order.notes %}Instructions : {{ order.notes }}
+{% endif %}
+{% for item in items %}- {{ item.quantity }} x {{ item.product_name }} (lot {{ item.lot_code|default:"-" }})
+{% endfor %}
+Total : {{ order.total_mad|mad }}
+{% if order.needs_attention %}
+⚠️ À VÉRIFIER : {{ order.attention_reason }}
+{% endif %}{% endautoescape %}

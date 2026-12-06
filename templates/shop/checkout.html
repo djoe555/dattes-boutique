@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load shop_tags %}
+{% block title %}Commande — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<h1>Livraison</h1>
+<div class="two-cols">
+  <form method="post" class="form" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      <div class="field{% if field.errors %} has-error{% endif %}{% if field.name == 'accept_terms' %} checkbox{% endif %}">
+        {% if field.name == 'accept_terms' %}
+          {{ field }} <label for="{{ field.id_for_label }}">J'ai lu et j'accepte les <a href="{% url 'shop:cgv' %}" target="_blank">conditions générales de vente</a></label>
+        {% else %}
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}
+        {% endif %}
+        {% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-lg">Continuer vers le paiement</button>
+    <p class="muted small">Vos données servent uniquement au traitement de votre commande (<a href="{% url 'shop:privacy' %}">politique de confidentialité</a>).</p>
+  </form>
+
+  <aside class="summary">
+    <h2>Récapitulatif</h2>
+    <ul class="plain">
+      {% for line in cart.lines %}<li>{{ line.quantity }} × {{ line.product.name }} <span>{{ line.line_total_mad|mad }}</span></li>{% endfor %}
+    </ul>
+    <p><strong>Sous-total : {{ cart.subtotal_mad|mad }}</strong></p>
+    <h3>Frais de livraison</h3>
+    <ul class="plain">
+      {% for zone in zones %}<li>{{ zone.name }} : {{ zone.fee_mad|mad }} ({{ zone.delay_days_min }}–{{ zone.delay_days_max }} j ouvrés)</li>{% endfor %}
+    </ul>
+    {% if free_shipping_threshold %}<p class="muted">Livraison offerte dès {{ free_shipping_threshold|mad }} d'achat.</p>{% endif %}
+    <p class="muted">Le total exact s'affiche avant le paiement.</p>
+  </aside>
+</div>
+{% endblock %}

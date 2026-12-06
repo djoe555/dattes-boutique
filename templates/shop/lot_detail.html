@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Lot {{ lot.code }} — {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+<h1>Traçabilité du lot {{ lot.code }}</h1>
+<dl class="trace-list">
+  <dt>Coopérative / producteur</dt><dd>{{ lot.cooperative }}</dd>
+  <dt>Village / oasis</dt><dd>{{ lot.village }}</dd>
+  {% if lot.harvest_date %}<dt>Récolte</dt><dd>{{ lot.harvest_date|date:"F Y" }}</dd>{% endif %}
+  {% if lot.packing_date %}<dt>Conditionnement</dt><dd>{{ lot.packing_date|date:"d/m/Y" }}</dd>{% endif %}
+  {% if lot.onssa_authorization %}<dt>Autorisation sanitaire ONSSA du conditionneur</dt><dd>{{ lot.onssa_authorization }}</dd>{% endif %}
+  <dt>Indication géographique</dt><dd>{% if lot.igp %}IGP « Dattes Majhoul de Tafilalet »{% else %}—{% endif %}</dd>
+</dl>
+{% if lot.notes %}<div class="description">{{ lot.notes|linebreaks }}</div>{% endif %}
+<p><a href="{% url 'shop:home' %}">Découvrir nos dattes</a></p>
+{% endblock %}
