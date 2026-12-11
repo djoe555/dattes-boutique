@@ -1,4 +1,4 @@
-# Boutique de dattes — Django + PostgreSQL + paiement CMI
+# Tmerti — boutique de dattes (Django + PostgreSQL + paiement CMI)
 
 Site e-commerce autonome pour vendre des dattes du Tafilalet partout au Maroc :
 catalogue, panier, commande, **paiement par carte via le CMI**, back-office, e-mails,

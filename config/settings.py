@@ -147,7 +147,7 @@ LOGGING = {
 # --- Paramètres de la boutique -----------------------------------------------------
 ADMIN_URL = env("DJANGO_ADMIN_URL", "gestion/")
 SITE_URL = env("SITE_URL", "http://localhost:8000").rstrip("/")
-SHOP_NAME = env("SHOP_NAME", "Dattes du Tafilalet")
+SHOP_NAME = env("SHOP_NAME", "Tmerti")
 SHOP_CONTACT_EMAIL = env("SHOP_CONTACT_EMAIL", "contact@example.com")
 SHOP_CONTACT_PHONE = env("SHOP_CONTACT_PHONE", "")
 # 0 = pas de livraison offerte
